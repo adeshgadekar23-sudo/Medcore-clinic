@@ -689,3 +689,38 @@ body[data-page="dashboard"] .mc-dashboard-grid {
 .main-wrapper {
   padding-top: 60px !important;
 }
+
+/* ==========================================================================
+   FIX: Clean 68px Icon Sidebar on Desktop (No Spilling Text Labels)
+   ========================================================================== */
+.sidebar,
+#app-sidebar {
+  width: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+  overflow-x: hidden !important;
+}
+
+.sidebar .brand-meta,
+.sidebar .sidebar-profile-meta,
+.sidebar .nav-label,
+.sidebar .nav-text,
+.sidebar .nav-badge,
+.sidebar .sidebar-footer span,
+#app-sidebar .brand-meta,
+#app-sidebar .sidebar-profile-meta,
+#app-sidebar .nav-label,
+#app-sidebar .nav-text,
+#app-sidebar .nav-badge {
+  display: none !important;
+}
+
+.sidebar .sidebar-brand,
+.sidebar .sidebar-profile,
+.sidebar .nav-link,
+.sidebar .sidebar-footer button,
+.sidebar .sidebar-footer a {
+  justify-content: center !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
