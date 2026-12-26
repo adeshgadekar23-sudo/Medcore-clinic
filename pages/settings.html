@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — MedCore Clinic &amp; Diagnostics</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/enhance.css" />
+  <script src="../js/enhance.js"></script>
+</head>
+<body data-page="settings" data-base-path="..">
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="../index.html">Dashboard</a>
+              <i data-lucide="chevron-right"></i>
+              <span>Settings</span>
+            </nav>
+            <h1 class="page-title">Clinic Settings</h1>
+            <p class="page-subtitle">Manage clinic profile, administrator details, appearance &amp; clinic data preferences.</p>
+          </div>
+        </div>
+
+        <form id="settings-form" style="display:grid;gap:20px;max-width:920px;">
+          <!-- Clinic Information -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Clinic Information</h2>
+                <p class="card-subtitle">Shown on printable lab reports, prescriptions, and invoices</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="detail-grid">
+                <div>
+                  <label class="form-label" for="set-clinic-name">Clinic Name</label>
+                  <input id="set-clinic-name" class="form-control" required />
+                </div>
+                <div>
+                  <label class="form-label" for="set-phone">Contact Phone</label>
+                  <input id="set-phone" class="form-control" required />
+                </div>
+                <div>
+                  <label class="form-label" for="set-email">Contact Email</label>
+                  <input id="set-email" type="email" class="form-control" required />
+                </div>
+                <div>
+                  <label class="form-label" for="set-currency">Currency Symbol</label>
+                  <input id="set-currency" class="form-control" maxlength="3" />
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label class="form-label" for="set-address">Clinic Address</label>
+                  <input id="set-address" class="form-control" required />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Admin Profile -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Administrator Profile</h2>
+                <p class="card-subtitle">Displayed in the top navigation profile menu</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="detail-grid">
+                <div>
+                  <label class="form-label" for="set-admin-name">Full Name</label>
+                  <input id="set-admin-name" class="form-control" required />
+                </div>
+                <div>
+                  <label class="form-label" for="set-admin-role">Role / Title</label>
+                  <input id="set-admin-role" class="form-control" required />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Preferences -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Appearance &amp; Notifications</h2>
+                <p class="card-subtitle">Saved automatically to LocalStorage</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="detail-grid">
+                <div>
+                  <label class="form-label" for="set-theme">Default Theme</label>
+                  <select id="set-theme" class="form-select">
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding-top:24px;">
+                  <input id="set-notifs" type="checkbox" style="width:18px;height:18px;accent-color:var(--teal-600);" />
+                  <label for="set-notifs" style="font-size:0.88rem;font-weight:600;cursor:pointer;">Enable Notification Alerts</label>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="settings-reset-demo" style="color:var(--danger);">
+                <i data-lucide="rotate-ccw"></i> Reset All Demo Data
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="save"></i> Save Settings
+              </button>
+            </div>
+          </section>
+        </form>
+      </main>
+
+      <footer id="app-footer"></footer>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today's Queue — MedCore Clinic &amp; Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/enhance.css" />
+  <script src="../js/enhance.js"></script>
+</head>
+<body data-page="dashboard" data-base-path="." data-page-title="Today's Queue">
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar"></header>
+      <div class="stats-strip" id="queue-stats-strip"></div>
+      <main class="queue-workspace" id="queue-board"></main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="side-drawer hidden" id="patient-drawer" aria-label="Patient details"></aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/enhance.js"></script>
+</body>
+</html>

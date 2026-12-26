@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patients — MedCore Clinic &amp; Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/enhance.css" />
+  <script src="../js/enhance.js"></script>
+</head>
+<body data-page="patients" data-base-path=".." data-page-title="Patients">
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar"></header>
+      <div class="stats-strip" id="patients-stats-strip"></div>
+
+      <section class="page-panel">
+        <div class="panel-toolbar">
+          <input type="search" id="pat-search" class="form-control" style="max-width:260px;" placeholder="Filter by name, ID, or phone..." />
+          <select id="pat-gender" class="form-select" style="max-width:140px;">
+            <option value="All">All Genders</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="pat-blood" class="form-select" style="max-width:150px;">
+            <option value="All">All Blood Groups</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="add-pat-btn" style="margin-left:auto;">
+            <i data-lucide="user-plus"></i> Add Patient
+          </button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Age / Gender</th>
+                <th>Blood</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Registered</th>
+              </tr>
+            </thead>
+            <tbody id="pat-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <span id="pat-page-info">Showing 0 of 0</span>
+          <div class="pagination" id="pat-pagination"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="side-drawer hidden" id="patient-drawer" aria-label="Patient profile"></aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/patients.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratory — MedCore Clinic &amp; Diagnostics</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/enhance.css" />
+  <script src="../js/enhance.js"></script>
+</head>
+<body data-page="laboratory" data-base-path="..">
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar"></header>
+
+      <main class="page-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="../index.html">Dashboard</a>
+              <i data-lucide="chevron-right"></i>
+              <span>Laboratory</span>
+            </nav>
+            <h1 class="page-title">Laboratory Management</h1>
+            <p class="page-subtitle">Manage diagnostic test catalog, patient orders, sample status, demo result entry &amp; printable reports.</p>
+          </div>
+          <div class="page-actions">
+            <div class="segmented-control" role="group" aria-label="Toggle laboratory view">
+              <button type="button" class="segment-btn active" id="tab-orders-btn">Lab Orders</button>
+              <button type="button" class="segment-btn" id="tab-catalog-btn">Test Catalog</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="export-lab-csv">
+              <i data-lucide="download"></i> Export CSV
+            </button>
+            <button type="button" class="btn btn-primary" id="new-lab-action-btn">
+              <i data-lucide="plus"></i> Register Test Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Demo Notice -->
+        <div class="status-strip">
+          <div class="status-strip-text">
+            <i data-lucide="flask-conical"></i>
+            <span><strong>Demo Lab Values</strong>Diagnostic Lab Values"</span>
+          </div>
+          <span class="badge badge-warning badge-no-dot">Demo Lab Values</span>
+        </div>
+
+        <!-- TAB 1: Lab Orders -->
+        <section class="card" id="lab-orders-section">
+          <div class="card-header">
+            <div class="table-toolbar" style="width:100%;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
+                <input
+                  type="search"
+                  id="lab-order-search"
+                  class="form-control"
+                  placeholder="Search order ID, patient, or test..."
+                  style="max-width:270px;"
+                  aria-label="Search lab orders"
+                />
+                <select id="lab-order-status-filter" class="form-select" style="max-width:165px;" aria-label="Filter by processing status">
+                  <option value="All">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Processing">Processing</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <select id="lab-sample-filter" class="form-select" style="max-width:170px;" aria-label="Filter by sample status">
+                  <option value="All">All Samples</option>
+                  <option value="Pending">Sample Pending</option>
+                  <option value="Collected">Sample Collected</option>
+                </select>
+              </div>
+              <span class="badge badge-teal badge-no-dot" id="lab-order-count">0 Orders</span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Patient</th>
+                  <th>Diagnostic Test</th>
+                  <th>Date</th>
+                  <th>Sample</th>
+                  <th>Status</th>
+                  <th>Result (Demo)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lab-orders-body"></tbody>
+            </table>
+          </div>
+          <div class="card-footer" style="flex-wrap:wrap;">
+            <span class="cell-sub" id="lab-orders-info">Showing 0 of 0 orders</span>
+            <div class="pagination" id="lab-orders-pagination"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Diagnostic Test Catalog -->
+        <section class="card hidden" id="lab-catalog-section">
+          <div class="card-header">
+            <div class="table-toolbar" style="width:100%;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
+                <input
+                  type="search"
+                  id="catalog-search"
+                  class="form-control"
+                  placeholder="Search test name or category..."
+                  style="max-width:270px;"
+                  aria-label="Search test catalog"
+                />
+                <select id="catalog-category-filter" class="form-select" style="max-width:190px;" aria-label="Filter by category">
+                  <option value="All">All Categories</option>
+                </select>
+              </div>
+              <span class="badge badge-teal badge-no-dot" id="catalog-count">0 Tests</span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Test ID</th>
+                  <th>Test Name</th>
+                  <th>Category</th>
+                  <th>Sample Type</th>
+                  <th>Turnaround</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lab-catalog-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer id="app-footer"></footer>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/laboratory.js"></script>
+</body>
+</html>

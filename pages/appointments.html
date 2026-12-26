@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments — MedCore Clinic &amp; Diagnostics</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/enhance.css" />
+  <script src="../js/enhance.js"></script>
+</head>
+<body data-page="appointments" data-base-path="..">
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar"></header>
+
+      <main class="page-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="../index.html">Dashboard</a>
+              <i data-lucide="chevron-right"></i>
+              <span>Appointments</span>
+            </nav>
+            <h1 class="page-title">Appointment Management</h1>
+            <p class="page-subtitle">Schedule, reschedule, and track clinic visits with automatic doctor/time-slot conflict prevention.</p>
+          </div>
+          <div class="page-actions">
+            <div class="segmented-control" role="group" aria-label="Toggle view">
+              <button type="button" class="segment-btn active" id="view-list-btn">
+                <i data-lucide="list" style="width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:4px;"></i>List
+              </button>
+              <button type="button" class="segment-btn" id="view-calendar-btn">
+                <i data-lucide="calendar" style="width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:4px;"></i>Calendar
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="export-appts-csv">
+              <i data-lucide="download"></i> Export CSV
+            </button>
+            <button type="button" class="btn btn-primary" id="book-appt-btn">
+              <i data-lucide="calendar-plus"></i> Book Appointment
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters Toolbar (shared across List & Calendar) -->
+        <section class="card" style="margin-bottom:20px;">
+          <div class="card-body" style="padding:16px 20px;">
+            <div class="table-toolbar" style="width:100%;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
+                <input
+                  type="search"
+                  id="appt-search-input"
+                  class="form-control"
+                  placeholder="Search patient, doctor, or APT ID..."
+                  style="max-width:260px;"
+                  aria-label="Search appointments"
+                />
+                <select id="appt-doctor-filter" class="form-select" style="max-width:195px;" aria-label="Filter by doctor">
+                  <option value="All">All Doctors</option>
+                </select>
+                <select id="appt-status-filter" class="form-select" style="max-width:155px;" aria-label="Filter by status">
+                  <option value="All">All Statuses</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <input
+                  type="date"
+                  id="appt-date-filter"
+                  class="form-control"
+                  style="max-width:165px;"
+                  aria-label="Filter by date"
+                />
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-appt-filters">Clear</button>
+              </div>
+              <span class="badge badge-teal badge-no-dot" id="appt-count-badge">0 Appointments</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- List View -->
+        <section class="card" id="appt-list-view">
+          <div class="table-responsive">
+            <table class="data-table" id="appointments-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="id"><span class="th-inner">ID <i data-lucide="arrow-up-down"></i></span></th>
+                  <th class="sortable" data-sort="patientName"><span class="th-inner">Patient <i data-lucide="arrow-up-down"></i></span></th>
+                  <th class="sortable" data-sort="doctorName"><span class="th-inner">Doctor <i data-lucide="arrow-up-down"></i></span></th>
+                  <th class="sortable" data-sort="date"><span class="th-inner">Date &amp; Time <i data-lucide="arrow-up-down"></i></span></th>
+                  <th>Type</th>
+                  <th class="sortable" data-sort="fee"><span class="th-inner">Fee <i data-lucide="arrow-up-down"></i></span></th>
+                  <th class="sortable" data-sort="status"><span class="th-inner">Status <i data-lucide="arrow-up-down"></i></span></th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="appointments-table-body"></tbody>
+            </table>
+          </div>
+          <div class="card-footer" style="flex-wrap:wrap;">
+            <span class="cell-sub" id="appt-page-info">Showing 0 of 0 appointments</span>
+            <div class="pagination" id="appt-pagination"></div>
+          </div>
+        </section>
+
+        <!-- Calendar View -->
+        <section class="card hidden" id="appt-calendar-view">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="cal-prev-btn" aria-label="Previous month">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <h2 class="card-title" id="cal-month-label" style="min-width:155px;text-align:center;">Month Year</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="cal-next-btn" aria-label="Next month">
+                <i data-lucide="chevron-right"></i>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cal-today-btn">Today</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="badge badge-info">Scheduled</span>
+              <span class="badge badge-warning">Pending</span>
+              <span class="badge badge-success">Completed</span>
+              <span class="badge badge-danger">Cancelled</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="cal-weekdays">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="app-footer"></footer>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/appointments.js"></script>
+</body>
+</html>
