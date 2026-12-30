@@ -1,16 +1,12 @@
--- ============================================================
--- MedCore Clinic — MySQL 8 Database Schema (Backend Blueprint)
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS medcore_clinic;
 USE medcore_clinic;
 
-CREATE TABLE IF NOT EXISTS staff (
+CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   full_name VARCHAR(120) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'doctor', 'reception') NOT NULL,
+  role ENUM('admin', 'doctor', 'reception') NOT NULL DEFAULT 'reception',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -62,11 +58,11 @@ CREATE TABLE IF NOT EXISTS medicines (
   expiry DATE
 );
 
-CREATE TABLE IF NOT EXISTS invoices (
+CREATE TABLE IF NOT EXISTS bills (
   id INT AUTO_INCREMENT PRIMARY KEY,
   appointment_id INT NOT NULL,
   amount DECIMAL(10,2) NOT NULL CHECK (amount >= 0),
   paid BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_inv_appt FOREIGN KEY (appointment_id) REFERENCES appointments(id) ON DELETE CASCADE
+  CONSTRAINT fk_bill_appt FOREIGN KEY (appointment_id) REFERENCES appointments(id) ON DELETE CASCADE
 );

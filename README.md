@@ -3,31 +3,62 @@
 Created & Designed by **Adesh Gadekar**  
 Live Demo: [medcore-clinic-psi.vercel.app](https://medcore-clinic-psi.vercel.app)
 
-## Overview
-A multi-page, role-based clinic administration dashboard built with **HTML5, CSS3, Vanilla JavaScript (ES6+), Three.js `0.160.0`, GSAP `3.12.5`, and Chart.js** — zero frameworks or build tools.
+## Features & Design
+- **Home Page (`index.html`)**: Clean top bar, cinematic soft-lit clinic hero with two action buttons, and a dark obsidian **Three.js `0.160.0` 3D beating human heart particle & line network** with **GSAP `3.12.5`** animations and a **Reduce Motion** toggle.
+- **Login Page (`login.html`)**: Obsidian split-screen sign-in paired with the procedural 3D human heart particle network and role-based access (`admin`, `doctor`, `reception`).
+- **Simple, Readable Dashboard (`pages/`)**: Fixed sidebar + top bar, low scrolling, covering **Today's Queue**, **Patients**, **Appointments**, **Doctors**, **Consultation (Printable Rx)**, **Pharmacy (Low-Stock & Expiry Alerts)**, **Billing (Printable Receipts)**, **Reports (Chart.js)**, and **Settings**.
 
-- **Design System:** Deep Navy `#07131F`, Teal `#19C3B1`, Soft White `#EAF6F6`, Coral `#FF6B5E` alerts, glass panels, animated borders, fixed top bar & sidebar, Reduce Motion toggle, Light/Dark mode, and desktop-scaled mobile viewport (`width=1280`).
-- **3D Login & Welcome Scene:** Rotating DNA double helix, glowing ECG heartbeat line, floating 3D medical cross & capsules, slow camera drift, and automatic CSS/SVG fallback if WebGL is unavailable.
-- **Database Blueprint:** Includes MySQL 8 schema (`database/schema.sql`) and sample seed data (`database/sample-data.sql`). The live static Vercel demo persists state in browser `localStorage` (`js/store.js`) using the same 7-table relational model (`staff`, `patients`, `doctors`, `appointments`, `visits`, `medicines`, `invoices`).
+## Tech Stack
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript, Three.js `0.160.0`, GSAP `3.12.5`, Chart.js, Lucide Icons.
+- **Backend**: Node.js + Express (`server/server.js`).
+- **Database**: MySQL 8 (`database/schema.sql`, `database/sample-data.sql`) with tables for `users`, `patients`, `doctors`, `appointments`, `visits`, `medicines`, and `bills`.
+- **Static Demo Mode**: Browser `localStorage` (`js/store.js`) powers instant live preview on Vercel with dummy patient data.
 
-## Pages & Role Access (10 Pages)
+## Image & Visual Sources (Copyright-Free)
+- `assets/images/home-hero.png` — Original AI-generated architectural clinic artwork created specifically for MedCore Clinic.
+- `assets/images/3d/*.svg` & `assets/images/bg/*.svg` — Original custom SVG illustrations created for this project.
+- 3D Human Heart Particle Network (`js/heart3d.js`) — Procedural WebGL geometry via Three.js `0.160.0` (MIT Licence).
 
-| Page | File | Roles | Key Features |
-| :--- | :--- | :--- | :--- |
-| **Login** | `login.html` | Public | 3D clinic scene, 1-click Admin/Doctor/Reception demo sign-in |
-| **Today's Queue** | `index.html` | Admin, Doctor, Reception | Live tokens, Call Next, status transitions, Walk-in modal |
-| **Patients** | `pages/patients.html` | Admin, Doctor, Reception | Search, Add/Edit/Delete CRUD, role-filtered visit history |
-| **Appointments** | `pages/appointments.html` | Admin, Doctor, Reception | Book, reschedule with auto-token, cancel, List & Calendar views |
-| **Doctors** | `pages/doctors.html` | Admin, Doctor, Reception | Specialist profiles, ₹ consultation fees, schedules |
-| **Consultation** | `pages/consultation.html` | Admin, Doctor | Diagnosis, clinical notes, printable prescription (Rx) |
-| **Pharmacy** | `pages/pharmacy.html` | Admin, Doctor, Reception | Medicine stock, low-stock (<15) & expiry (≤30d) coral alerts |
-| **Billing** | `pages/billing.html` | Admin, Reception | Invoices, Paid/Unpaid toggle, printable ₹ receipt |
-| **Reports** | `pages/reports.html` | Admin | Daily appointments & revenue Chart.js analytics |
-| **Settings** | `pages/settings.html` | All (Admin manages staff) | Staff roles, theme & motion preferences, demo reset |
+## Running the Express + MySQL Backend Locally
+1. Run `database/schema.sql` and `database/sample-data.sql` in MySQL Workbench or CLI.
+2. Copy `server/.env.example` to `server/.env` and enter your local MySQL credentials (`.env` is gitignored).
+3. Start the server:
+   ```bash
+   cd server
+   npm install
+   npm start
 
-## Demo Accounts
-- **Admin:** `admin@medcore.clinic` (all 9 workspace pages)
-- **Doctor:** `doctor@medcore.clinic` (no Billing or Reports)
-- **Reception:** `reception@medcore.clinic` (no Consultation or Reports)
+pwd
+git status -s
+git log -1 --oneline
+cat <<'EOF' > README.md
+# MedCore Clinic Management System
 
-> *Note: Client-side role switching and `localStorage` persistence are intended for portfolio demonstration only; connect `database/schema.sql` to a backend API for production use.*
+A modern full-stack clinic management web application featuring a cinematic landing page, a procedural 3D beating human heart particle network (Three.js + GSAP), a clean role-based clinical dashboard, and a Node.js + Express + MySQL backend.
+
+## Pages & Features
+- **Home (`index.html`)** — Soft-lit architectural hero, interactive 3D human heart particle & line network (`js/heart3d.js`), and quick access to the portal.
+- **Login (`login.html`)** — Role-based access (`Admin`, `Doctor`, `Reception`) over the live 3D particle heart backdrop.
+- **Dashboard (`pages/`)** — **Today's Queue**, **Patients**, **Appointments**, **Doctors**, **Consultation (Printable Rx)**, **Pharmacy (Low-Stock & Expiry Alerts)**, **Billing (GST & Printable Receipts)**, **Reports (Chart.js)**, and **Settings**.
+
+## Tech Stack
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript, Three.js `0.160.0`, GSAP `3.12.5`, Chart.js, Lucide Icons.
+- **Backend**: Node.js + Express (`server/server.js`) with parameterized SQL queries.
+- **Database**: MySQL 8 (`database/schema.sql`, `database/sample-data.sql`) with tables for `users`, `patients`, `doctors`, `appointments`, `visits`, `medicines`, and `bills`.
+- **Static Demo Mode**: Browser `localStorage` (`js/store.js`) powers instant live preview on Vercel with dummy patient data.
+
+## Image & Visual Sources (Copyright-Free)
+- `assets/images/home-hero.png` — Original AI-generated architectural clinic artwork created specifically for MedCore Clinic.
+- `assets/images/3d/*.svg` & `assets/images/bg/*.svg` — Original custom SVG illustrations created for this project.
+- 3D Human Heart Particle Network (`js/heart3d.js`) — Procedural WebGL geometry via Three.js `0.160.0` (MIT License).
+
+## Running the Express + MySQL Backend Locally
+1. Run `database/schema.sql` and `database/sample-data.sql` in MySQL Workbench or CLI.
+2. Copy `server/.env.example` to `server/.env` and enter your local MySQL credentials (`.env` is gitignored — never commit passwords).
+3. Start the server:
+
+    cd server
+    npm install
+    npm start
+
+4. Open `http://localhost:3000` in your browser.
