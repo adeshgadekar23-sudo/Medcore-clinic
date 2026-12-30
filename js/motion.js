@@ -1,115 +1,142 @@
 (function () {
-  "use strict";
+  // 1. Force Light Mode permanently across all pages
+  document.documentElement.setAttribute('data-theme', 'light');
+  try { localStorage.setItem('mc_theme', 'light'); } catch (e) {}
 
-  function initAmbientCanvas() {
-    if (document.getElementById("mc-bg-ambient") || document.getElementById("medcore-3d-canvas")) return;
-    const canvas = document.createElement("canvas");
-    canvas.id = "mc-bg-ambient";
-    document.body.insertBefore(canvas, document.body.firstChild);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  // Remove any dark-mode toggle button if present
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#mc-theme-toggle, [data-theme-toggle], button[title*="theme" i], button[aria-label*="theme" i]').forEach(el => el.remove());
 
-    let w = 0, h = 0;
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+    // 2. Ambient Light-Mode Flowing Silk Waves & Soft Bokeh Orbs
+    let amb = document.getElementById('mc-home-ambient') || document.getElementById('mc-light-ambient');
+    if (!amb) {
+      amb = document.createElement('canvas');
+      amb.id = 'mc-light-ambient';
+      document.body.prepend(amb);
     }
-    resize();
-    window.addEventListener("resize", resize);
+    const ctx = amb.getContext('2d');
+    if (ctx) {
+      const resizeAmb = () => { amb.width = window.innerWidth; amb.height = window.innerHeight; };
+      resizeAmb();
+      window.addEventListener('resize', resizeAmb);
 
-    const nodes = Array.from({ length: 34 }, function () {
-      return {
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: 1.5 + Math.random() * 2.2
-      };
-    });
+      const orbs = [
+        { x: 0.16, y: 0.24, r: 190, c: 'rgba(253, 186, 116, 0.18)', vx: 0.00018, vy: 0.00012 },
+        { x: 0.82, y: 0.20, r: 220, c: 'rgba(56, 189, 248, 0.15)', vx: -0.00015, vy: 0.00014 },
+        { x: 0.72, y: 0.78, r: 210, c: 'rgba(134, 239, 172, 0.17)', vx: -0.00012, vy: -0.00016 },
+        { x: 0.28, y: 0.82, r: 170, c: 'rgba(127, 29, 58, 0.07)', vx: 0.00014, vy: -0.00011 }
+      ];
 
-    function frame() {
-      requestAnimationFrame(frame);
-      if (document.body.classList.contains("reduce-motion")) {
-        ctx.clearRect(0, 0, w, h);
-        return;
-      }
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < 0 || a.x > w) a.vx *= -1;
-        if (a.y < 0 || a.y > h) a.vy *= -1;
-
+      let tick = 0;
+      function drawAmbient() {
+        tick += 0.012;
+        ctx.clearRect(0, 0, amb.width, amb.height);
+        for (const o of orbs) {
+          o.x += o.vx; o.y += o.vy;
+          if (o.x < 0.05 || o.x > 0.95) o.vx *= -1;
+          if (o.y < 0.05 || o.y > 0.95) o.vy *= -1;
+          const gx = o.x * amb.width, gy = o.y * amb.height;
+          const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, o.r);
+          grad.addColorStop(0, o.c);
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(gx, gy, o.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Subtle flowing clinical silk wave
         ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(6, 214, 160, 0.38)";
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 140) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = "rgba(56, 189, 248," + ((1 - dist / 140) * 0.14).toFixed(3) + ")";
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
+        for (let x = 0; x <= amb.width; x += 24) {
+          const y = amb.height * 0.72 + Math.sin(x * 0.004 + tick) * 26 + Math.cos(x * 0.002 - tick * 0.7) * 16;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         }
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.09)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        requestAnimationFrame(drawAmbient);
       }
+      drawAmbient();
     }
-    frame();
-  }
 
-  function animateCounters() {
-    if (document.body.classList.contains("reduce-motion") || !window.gsap) return;
-    document.querySelectorAll(".mc-kpi-val").forEach(function (el) {
-      const raw = (el.textContent || "").trim();
-      const isINR = raw.startsWith("₹");
-      const target = Number(raw.replace(/[^\d.]/g, ""));
-      if (!target || isNaN(target)) return;
-      const obj = { val: 0 };
-      window.gsap.to(obj, {
-        val: target, duration: 0.65, ease: "power2.out",
-        onUpdate: function () {
-          const n = Math.round(obj.val).toLocaleString("en-IN");
-          el.textContent = isINR ? "₹" + n : n;
+    // 3. Dashboard Hero Live 3D Rotating DNA Double Helix Object (replaces static SVG)
+    const hero = document.querySelector('.mc-hero-banner, .page-hero');
+    if (hero && !hero.querySelector('.mc-dna-stage')) {
+      const oldArt = hero.querySelector('img, svg.mc-hero-art, .mc-hero-art');
+      const stage = document.createElement('div');
+      stage.className = 'mc-dna-stage';
+      stage.title = 'Live 3D Molecular Helix';
+      const c = document.createElement('canvas');
+      c.width = 340;
+      c.height = 224;
+      stage.appendChild(c);
+      if (oldArt && oldArt.parentElement) {
+        oldArt.replaceWith(stage);
+      } else {
+        hero.appendChild(stage);
+      }
+
+      const dctx = c.getContext('2d');
+      let phase = 0;
+      function drawDNA() {
+        phase += 0.032;
+        dctx.clearRect(0, 0, c.width, c.height);
+        const pairs = 13;
+        const cx = c.width / 2;
+        const cy = c.height / 2;
+        const nodes = [];
+
+        for (let i = 0; i < pairs; i++) {
+          const x = 36 + (i / (pairs - 1)) * (c.width - 72);
+          const a = phase + i * 0.52;
+          const y1 = cy + Math.sin(a) * 44;
+          const z1 = Math.cos(a);
+          const y2 = cy + Math.sin(a + Math.PI) * 44;
+          const z2 = Math.cos(a + Math.PI);
+
+          // Connecting rung
+          dctx.strokeStyle = i % 2 === 0 ? 'rgba(20, 33, 61, 0.22)' : 'rgba(127, 29, 58, 0.22)';
+          dctx.lineWidth = 2.2;
+          dctx.beginPath();
+          dctx.moveTo(x, y1);
+          dctx.lineTo(x, y2);
+          dctx.stroke();
+
+          nodes.push({ x, y: y1, z: z1, color: i % 3 === 0 ? '#7F1D3A' : '#0284C7' });
+          nodes.push({ x, y: y2, z: z2, color: i % 3 === 0 ? '#EA580C' : '#15803D' });
         }
-      });
-    });
-  }
 
-  function runEntrance() {
-    if (document.body.classList.contains("reduce-motion") || !window.gsap) return;
-    const targets = document.querySelectorAll(".mc-hero-banner, .mc-main .mc-glass");
-    if (targets.length) {
-      window.gsap.from(targets, {
-        y: 14, opacity: 0, duration: 0.34, stagger: 0.045, ease: "power2.out", clearProps: "transform,opacity"
+        // Depth-sort spheres for true 3D feel
+        nodes.sort((a, b) => a.z - b.z);
+        for (const n of nodes) {
+          const r = 5.5 + (n.z + 1) * 3.2;
+          dctx.beginPath();
+          dctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+          dctx.fillStyle = n.color;
+          dctx.globalAlpha = 0.55 + (n.z + 1) * 0.22;
+          dctx.fill();
+          // Gloss highlight
+          dctx.beginPath();
+          dctx.arc(n.x - r * 0.28, n.y - r * 0.28, r * 0.3, 0, Math.PI * 2);
+          dctx.fillStyle = '#FFFFFF';
+          dctx.globalAlpha = 0.7;
+          dctx.fill();
+        }
+        dctx.globalAlpha = 1;
+        requestAnimationFrame(drawDNA);
+      }
+      drawDNA();
+    }
+
+    // 4. Smooth Entrance Animations via GSAP (if loaded)
+    if (typeof gsap !== 'undefined') {
+      gsap.from('.mc-kpi, .kpi-card, .mc-mod-card', {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
       });
     }
-    setTimeout(animateCounters, 90);
-  }
-
-  function bind3DTilt() {
-    document.querySelectorAll(".mc-kpi-card, .mc-glass-accent").forEach(function (card) {
-      card.addEventListener("mousemove", function (e) {
-        if (document.body.classList.contains("reduce-motion")) return;
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = "perspective(750px) rotateX(" + (-y * 4) + "deg) rotateY(" + (x * 4) + "deg)";
-      });
-      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
-    });
-  }
-
-  initAmbientCanvas();
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { runEntrance(); bind3DTilt(); });
-  } else {
-    runEntrance();
-    bind3DTilt();
-  }
+  });
 })();

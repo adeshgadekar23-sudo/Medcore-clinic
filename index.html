@@ -1,108 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, user-scalable=yes" />
-  <title>MedCore Clinic — Clinical Operations & Patient Care</title>
+  <title>MedCore Clinic — Modern Clinical Care &amp; Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/home.css" />
 </head>
-<body>
-  <!-- Blender-inspired Clean Top Bar -->
-  <header class="home-header">
-    <a class="home-brand" href="index.html">
-      <span class="home-brand-mark">M+</span>
-      <span>MedCore Clinic</span>
+<body class="mc-home-body">
+  <canvas id="mc-home-ambient" aria-hidden="true"></canvas>
+
+  <!-- Clean Light Top Bar -->
+  <header class="mc-home-nav">
+    <a class="mc-home-brand" href="index.html">
+      <span class="mc-brand-mark">M+</span>
+      <span><strong>MEDCORE</strong><small>CLINIC</small></span>
     </a>
-    <nav class="home-nav" aria-label="Primary navigation">
+    <nav class="mc-home-links">
       <a href="#overview">Overview</a>
-      <a href="#heart-engine">3D Heart</a>
-      <a href="#modules">Modules</a>
+      <a href="#vitals-3d">3D Cardiology</a>
+      <a href="#modules">Clinical Suite</a>
       <a href="pages/queue.html">Dashboard</a>
-      <a class="home-nav-cta" href="login.html">Staff Sign In</a>
     </nav>
+    <div class="mc-home-nav-actions">
+      <a class="mc-btn-solid" href="login.html">Staff Sign In</a>
+    </div>
   </header>
 
-  <!-- Section 1: Blender-inspired Cinematic Hero -->
-  <section class="home-hero" id="overview">
-    <img class="home-hero-img" src="assets/images/home-hero.png" alt="MedCore Clinic sunlit architectural atrium" onerror="this.style.display='none'" />
-    <div class="home-hero-scrim" aria-hidden="true"></div>
-    <div class="home-hero-content">
-      <h1>MedCore Clinic OS</h1>
-      <p>Fast, structured clinical workflows for today's queue, patients, doctors, consultations, pharmacy inventory, and billing.</p>
-      <div class="home-hero-actions">
-        <a class="btn-hero-primary" href="login.html">Staff Sign In</a>
-        <a class="btn-hero-secondary" href="pages/queue.html">Open Dashboard</a>
-      </div>
+  <!-- Cinematic Sunlit Hero with Video-Like Ken Burns Photo Motion -->
+  <section id="overview" class="mc-hero-stage">
+    <div class="mc-hero-media">
+      <img src="assets/images/home-hero.png" alt="MedCore Clinic Sunlit Atrium" class="mc-hero-photo" />
+      <div class="mc-sun-rays" aria-hidden="true"></div>
+      <div class="mc-hero-scrim"></div>
     </div>
-    <div class="home-hero-credit">Original custom artwork for MedCore Clinic • Designed by Adesh Gadekar</div>
-  </section>
 
-  <!-- Section 2: FLUX-inspired 3D Particle & Line Network Human Heart -->
-  <section class="heart-stage" id="heart-engine">
-    <div class="heart-canvas-wrap">
-      <canvas id="heart-3d-canvas" aria-label="3D particle network forming a beating human heart"></canvas>
-    </div>
-    <div class="heart-copy">
-      <span class="heart-eyebrow">Precision Clinical Telemetry</span>
-      <h2>Built for real-time clinic operations.</h2>
-      <p>
-        Every token, patient record, prescription, medicine alert, and invoice stays synchronized in a clean, readable sidebar workspace designed for zero wasted clicks.
-      </p>
-      <div class="heart-controls">
-        <a class="btn-pill-glow" href="login.html">Enter Workspace</a>
-        <button type="button" class="btn-pill-ghost" id="home-motion-btn">Reduce Motion: Off</button>
+    <div class="mc-hero-inner">
+      <span class="mc-hero-pill"><i class="mc-pulse-dot"></i> Modern Outpatient Care Platform</span>
+      <h1>Calm, Precise Clinical Operations — Built for Everyday Care.</h1>
+      <p>Streamline patient check-ins, live token queues, digital consultations, pharmacy inventory, and transparent billing inside one bright, effortless workspace.</p>
+      <div class="mc-hero-cta">
+        <a class="mc-btn-hero-primary" href="pages/queue.html">Open Clinical Dashboard</a>
+        <a class="mc-btn-hero-secondary" href="login.html">Staff Portal Sign In</a>
+      </div>
+      <div class="mc-hero-metrics">
+        <div class="mc-metric-chip"><strong>9</strong><span>Integrated Modules</span></div>
+        <div class="mc-metric-chip"><strong>Live</strong><span>Real-Time Queue Flow</span></div>
+        <div class="mc-metric-chip"><strong>3 Roles</strong><span>Admin • Doctor • Desk</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Compact Modules Overview -->
-  <section class="home-modules" id="modules">
-    <div class="home-modules-grid">
-      <article class="home-mod-card">
-        <h3>Queue &amp; Appointments</h3>
-        <p>Live token calling, walk-in issuance, doctor filters, rescheduling, and calendar overview.</p>
-      </article>
-      <article class="home-mod-card">
-        <h3>Patients &amp; Doctors</h3>
-        <p>Searchable patient registry, visit histories, specialist schedules, and ₹ fee management.</p>
-      </article>
-      <article class="home-mod-card">
-        <h3>Consultation &amp; Pharmacy</h3>
-        <p>Structured diagnosis notes, printable Rx sheets, low-stock and expiry alerts.</p>
-      </article>
-      <article class="home-mod-card">
-        <h3>Billing &amp; MySQL Ready</h3>
-        <p>Paid/unpaid invoice tracking, printable receipts, Chart.js reports, and Express + MySQL architecture.</p>
-      </article>
+  <!-- Light-Mode 3D Human Heart Interactive Studio Section -->
+  <section id="vitals-3d" class="mc-heart-showcase">
+    <div class="mc-heart-grid">
+      <div class="mc-heart-stage">
+        <canvas id="mc-heart-canvas"></canvas>
+        <div class="mc-heart-floating-tag">
+          <span class="mc-ecg-dot"></span>
+          <span>Live 3D Cardiac Telemetry • 72 BPM</span>
+        </div>
+      </div>
+      <div class="mc-heart-copy">
+        <span class="mc-section-eyebrow">CLINICAL PRECISION</span>
+        <h2>Designed Around Real Doctors, Nurses &amp; Patients.</h2>
+        <p>Every workflow is crafted to eliminate screen clutter and reduce waiting time. Move your cursor across the 3D cardiac model to explore its live rhythmic pulse and connected clinical network.</p>
+        <div class="mc-feature-pills">
+          <span class="pill-sky">Instant Token Calling</span>
+          <span class="pill-green">Printable Prescriptions</span>
+          <span class="pill-peach">Smart Appointment Slots</span>
+          <span class="pill-maroon">GST Billing &amp; Receipts</span>
+        </div>
+        <a class="mc-btn-maroon" href="pages/consultation.html">Explore Consultation Desk &rarr;</a>
+      </div>
     </div>
   </section>
 
-  <footer class="home-footer">
-    <span><strong>MedCore Clinic</strong> • Created &amp; Designed by Adesh Gadekar</span>
-    <span>Three.js 0.160.0 • GSAP 3.12.5 • Node.js + Express + MySQL Ready</span>
+  <!-- Deep Visual Clinical Modules Grid -->
+  <section id="modules" class="mc-modules-section">
+    <div class="mc-section-head">
+      <span class="mc-section-eyebrow">COMPLETE CLINIC SUITE</span>
+      <h2>Everything Your Front Desk &amp; Doctors Need</h2>
+    </div>
+    <div class="mc-modules-grid">
+      <a class="mc-mod-card accent-navy" href="pages/queue.html">
+        <span class="mc-mod-tag">01 • Front Desk</span>
+        <h3>Today's Live Queue</h3>
+        <p>Manage walk-in tokens, call the next patient in one click, and monitor waiting times in real time.</p>
+      </a>
+      <a class="mc-mod-card accent-sky" href="pages/patients.html">
+        <span class="mc-mod-tag">02 • Records</span>
+        <h3>Patient Directory</h3>
+        <p>Clean patient profiles with visit history, contact details, blood group, and instant search.</p>
+      </a>
+      <a class="mc-mod-card accent-peach" href="pages/appointments.html">
+        <span class="mc-mod-tag">03 • Scheduling</span>
+        <h3>Appointments</h3>
+        <p>Book doctor slots, filter by status, and move scheduled visits directly into the active queue.</p>
+      </a>
+      <a class="mc-mod-card accent-maroon" href="pages/consultation.html">
+        <span class="mc-mod-tag">04 • Clinical</span>
+        <h3>Doctor Consultation</h3>
+        <p>Record vitals, diagnosis, clinical notes, and generate clean printable prescriptions in seconds.</p>
+      </a>
+      <a class="mc-mod-card accent-green" href="pages/pharmacy.html">
+        <span class="mc-mod-tag">05 • Inventory</span>
+        <h3>Pharmacy Stock</h3>
+        <p>Track medicine quantities, batch expiry dates, and automatic low-stock alerts before shortages occur.</p>
+      </a>
+      <a class="mc-mod-card accent-navy" href="pages/billing.html">
+        <span class="mc-mod-tag">06 • Finance</span>
+        <h3>Billing &amp; Analytics</h3>
+        <p>Paid and unpaid invoice tracking, GST-ready printable receipts, and visual revenue reports.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer class="mc-home-footer">
+    <div class="mc-footer-inner">
+      <strong>MedCore Clinic</strong>
+      <span>&copy; 2026 MedCore Clinic. All rights reserved.</span>
+    </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script type="module" src="js/heart3d.js"></script>
-  <script>
-    (function () {
-      const btn = document.getElementById("home-motion-btn");
-      if (localStorage.getItem("mc_reduce_motion") === "1") document.body.classList.add("reduce-motion");
-      function sync() {
-        btn.textContent = document.body.classList.contains("reduce-motion") ? "Reduce Motion: On" : "Reduce Motion: Off";
-      }
-      sync();
-      btn.addEventListener("click", function () {
-        const next = !document.body.classList.contains("reduce-motion");
-        document.body.classList.toggle("reduce-motion", next);
-        localStorage.setItem("mc_reduce_motion", next ? "1" : "0");
-        sync();
-      });
-
-      if (!document.body.classList.contains("reduce-motion") && window.gsap) {
-        window.gsap.from(".home-hero-content > *", { y: 22, opacity: 0, duration: 0.65, stagger: 0.1, ease: "power3.out" });
-      }
-    })();
-  </script>
+  <script src="js/heart3d.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

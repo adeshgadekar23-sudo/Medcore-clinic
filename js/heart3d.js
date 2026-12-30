@@ -1,187 +1,111 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+(function () {
+  const canvas = document.getElementById('mc-heart-canvas') || document.getElementById('heart3d-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
 
-(function initHeartNetwork() {
-  const canvas = document.getElementById("heart-3d-canvas");
-  if (!canvas) return;
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-  } catch (e) {
-    canvas.style.display = "none";
-    return;
-  }
-
-  const wrap = canvas.parentElement;
-  function size() {
-    const w = wrap.clientWidth || 720;
-    const h = wrap.clientHeight || 520;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(w, h, false);
-    return { w, h };
-  }
-  const initDim = size();
+  const parent = canvas.parentElement || document.body;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, initDim.w / initDim.h, 0.1, 100);
-  camera.position.set(0, 0.3, 15.2);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0.15, 7.6);
 
-  const root = new THREE.Group();
-  root.position.set(0.8, 0.1, 0);
-  scene.add(root);
+  function resize() {
+    const w = parent.clientWidth || 600;
+    const h = parent.clientHeight || 420;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
 
-  // 1. Sculpted 3D Anatomical Heart Point Cloud (parametric volumetric heart + upper aortic arch)
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Parametric 3D Heart surface particles in Maroon, Navy, Sky Blue, Peach & Light Green
+  const count = 1650;
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const palette = [
+    new THREE.Color('#7F1D3A'), // Deep Maroon
+    new THREE.Color('#9F1239'), // Rich Crimson-Maroon
+    new THREE.Color('#14213D'), // Deep Navy
+    new THREE.Color('#0284C7'), // Sky Blue
+    new THREE.Color('#EA580C'), // Warm Peach-Coral
+    new THREE.Color('#15803D')  // Fresh Green
+  ];
+
   const heartPts = [];
-  const heartColors = [];
-  const cTeal = new THREE.Color(0x38bdf8);
-  const cSky = new THREE.Color(0x38bdf8);
-  const cCoral = new THREE.Color(0x9f1239);
+  for (let i = 0; i < count; i++) {
+    const t = Math.random() * Math.PI * 2;
+    const u = (Math.random() - 0.5) * 2;
+    const x2d = 16 * Math.pow(Math.sin(t), 3);
+    const y2d = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    const shell = 0.72 + Math.random() * 0.32;
+    const x = (x2d / 11.5) * shell;
+    const y = (y2d / 11.5) * shell;
+    const z = u * Math.sqrt(Math.max(0.05, 1 - Math.abs(x) / 2.2)) * 0.95;
 
-  const totalSamples = 1400;
-  for (let i = 0; i < totalSamples; i++) {
-    const u = Math.random() * Math.PI * 2;
-    const v = (Math.random() - 0.5) * Math.PI;
-    const shell = 0.86 + Math.random() * 0.16;
+    positions[i * 3] = x;
+    positions[i * 3 + 1] = y;
+    positions[i * 3 + 2] = z;
 
-    // Classic 3D volumetric heart curve scaled with anatomical asymmetry
-    const hx = 16 * Math.pow(Math.sin(u), 3);
-    const hy = 13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u);
-    const depthProfile = Math.cos(v);
-    const x = (hx * 0.21) * Math.abs(depthProfile) * shell;
-    const y = (hy * 0.21) * shell + (x > 0 ? 0.15 : -0.05);
-    const z = Math.sin(v) * 2.15 * (1 - Math.abs(hy) / 28) * shell;
-
-    heartPts.push(new THREE.Vector3(x, y, z));
-
-    const mix = THREE.MathUtils.clamp((y + 3.4) / 6.8, 0, 1);
-    const col = cTeal.clone().lerp(cSky, mix);
-    if (Math.random() < 0.14) col.lerp(cCoral, 0.65);
-    heartColors.push(col.r, col.g, col.b);
+    const c = palette[i % palette.length];
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+    if (i < 220) heartPts.push(new THREE.Vector3(x, y, z));
   }
-
-  // Add upper aortic arch & vessel cluster particles
-  for (let i = 0; i < 180; i++) {
-    const t = i / 180;
-    const ang = t * Math.PI * 1.15;
-    const ax = -0.35 + Math.cos(ang) * 1.05 + (Math.random() - 0.5) * 0.24;
-    const ay = 2.65 + Math.sin(ang) * 1.25 + (Math.random() - 0.5) * 0.24;
-    const az = (Math.random() - 0.5) * 0.7;
-    heartPts.push(new THREE.Vector3(ax, ay, az));
-    heartColors.push(cCoral.r, cCoral.g, cCoral.b);
-  }
-
-  const pPos = new Float32Array(heartPts.length * 3);
-  heartPts.forEach(function (v, idx) {
-    pPos[idx * 3] = v.x;
-    pPos[idx * 3 + 1] = v.y;
-    pPos[idx * 3 + 2] = v.z;
-  });
 
   const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-  pGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(heartColors), 3));
-  const pMat = new THREE.PointsMaterial({
-    size: 0.085,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.92,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  root.add(new THREE.Points(pGeo, pMat));
+  pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const pMat = new THREE.PointsMaterial({ size: 0.068, vertexColors: true, transparent: true, opacity: 0.92 });
+  group.add(new THREE.Points(pGeo, pMat));
 
-  // 2. Plexus Line Network connecting nearby heart particles
-  const linePositions = [];
-  const stride = 3; // subset for crisp 60fps plexus density
-  for (let i = 0; i < heartPts.length; i += stride) {
-    let links = 0;
-    for (let j = i + stride; j < heartPts.length && links < 4; j += stride) {
-      const d = heartPts[i].distanceTo(heartPts[j]);
-      if (d < 0.72) {
-        linePositions.push(
-          heartPts[i].x, heartPts[i].y, heartPts[i].z,
-          heartPts[j].x, heartPts[j].y, heartPts[j].z
-        );
-        links++;
+  // Fine Plexus Network Lines
+  const linePos = [];
+  for (let i = 0; i < heartPts.length; i++) {
+    for (let j = i + 1; j < heartPts.length; j++) {
+      if (heartPts[i].distanceTo(heartPts[j]) < 0.72) {
+        linePos.push(heartPts[i].x, heartPts[i].y, heartPts[i].z, heartPts[j].x, heartPts[j].y, heartPts[j].z);
       }
     }
   }
-  const lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-  const lineMat = new THREE.LineBasicMaterial({
-    color: 0x38bdf8,
-    transparent: true,
-    opacity: 0.24,
-    blending: THREE.AdditiveBlending
-  });
-  root.add(new THREE.LineSegments(lineGeo, lineMat));
+  const lGeo = new THREE.BufferGeometry();
+  lGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
+  const lMat = new THREE.LineBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.24 });
+  group.add(new THREE.LineSegments(lGeo, lMat));
 
-  // 3. FLUX-style flowing horizontal wave filaments trailing left from the heart
-  const waveGroup = new THREE.Group();
-  const waveCount = 16;
-  const waves = [];
-  for (let w = 0; w < waveCount; w++) {
-    const pts = [];
-    const yBase = -2.8 + (w / (waveCount - 1)) * 5.6;
-    for (let s = 0; s <= 48; s++) {
-      const x = -7.6 + (s / 48) * 7.8;
-      pts.push(new THREE.Vector3(x, yBase, -0.6 + Math.sin(w * 0.5) * 0.9));
-    }
-    const g = new THREE.BufferGeometry().setFromPoints(pts);
-    const m = new THREE.LineBasicMaterial({
-      color: w % 3 === 0 ? 0x38bdf8 : 0x38bdf8,
-      transparent: true,
-      opacity: 0.22
-    });
-    const line = new THREE.Line(g, m);
-    waveGroup.add(line);
-    waves.push({ line, yBase, phase: w * 0.45 });
-  }
-  scene.add(waveGroup);
+  // Flowing Silk Vital Rings around Heart
+  const ringGeo = new THREE.TorusGeometry(2.35, 0.012, 12, 120);
+  const ring1 = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x7f1d3a, transparent: true, opacity: 0.22 }));
+  ring1.rotation.x = 1.15;
+  group.add(ring1);
 
-  let targetRotY = 0, targetRotX = 0;
-  wrap.addEventListener("mousemove", function (e) {
-    const r = wrap.getBoundingClientRect();
-    targetRotY = ((e.clientX - r.left) / r.width - 0.5) * 0.55;
-    targetRotX = ((e.clientY - r.top) / r.height - 0.5) * 0.25;
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.01, 12, 120), new THREE.MeshBasicMaterial({ color: 0x15803d, transparent: true, opacity: 0.2 }));
+  ring2.rotation.y = 0.85;
+  ring2.rotation.x = 0.65;
+  group.add(ring2);
+
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 0.7;
+    my = (e.clientY / window.innerHeight - 0.5) * 0.45;
   });
 
   const clock = new THREE.Clock();
-  function animate() {
-    requestAnimationFrame(animate);
-    if (document.body.classList.contains("reduce-motion")) {
-      renderer.render(scene, camera);
-      return;
-    }
+  function tick() {
+    requestAnimationFrame(tick);
     const t = clock.getElapsedTime();
-
-    // Realistic lub-dub cardiac heartbeat pulse (~1.15s cycle)
-    const cycle = (t % 1.15) / 1.15;
-    let pulse = 1.0;
-    if (cycle < 0.14) pulse = 1 + Math.sin((cycle / 0.14) * Math.PI) * 0.055;
-    else if (cycle > 0.22 && cycle < 0.34) pulse = 1 + Math.sin(((cycle - 0.22) / 0.12) * Math.PI) * 0.032;
-
-    root.scale.setScalar(pulse);
-    root.rotation.y += (t * 0.22 + targetRotY - root.rotation.y) * 0.04;
-    root.rotation.x += (targetRotX - root.rotation.x) * 0.04;
-
-    waves.forEach(function (w) {
-      const pos = w.line.geometry.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i);
-        const y = w.yBase + Math.sin(x * 0.85 + t * 1.6 + w.phase) * 0.22;
-        pos.setY(i, y);
-      }
-      pos.needsUpdate = true;
-    });
-
+    const beat = 1 + Math.pow(Math.max(0, Math.sin(t * 3.8)), 6) * 0.095;
+    group.scale.set(beat, beat, beat);
+    group.rotation.y += (mx + t * 0.24 - group.rotation.y) * 0.04;
+    group.rotation.x += (my - group.rotation.x) * 0.04;
+    ring1.rotation.z = t * 0.25;
+    ring2.rotation.z = -t * 0.18;
     renderer.render(scene, camera);
   }
-  animate();
-
-  window.addEventListener("resize", function () {
-    const d = size();
-    camera.aspect = d.w / d.h;
-    camera.updateProjectionMatrix();
-  });
+  tick();
 })();

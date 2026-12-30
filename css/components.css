@@ -468,3 +468,66 @@ html[data-theme="dark"] textarea {
   color: #F9FAFB !important;
   border-color: #2E3748 !important;
 }
+
+/* === LIGHT-MODE ONLY LOCK & DEEP VISUAL MOTION === */
+#mc-theme-toggle,
+[data-theme-toggle],
+button[title*="theme" i],
+button[aria-label*="theme" i] {
+  display: none !important;
+}
+
+#mc-light-ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mc-main, main, .mc-topbar, .mc-sidebar { position: relative; z-index: 2; }
+
+.mc-hero-banner, .page-hero {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mc-hero-banner::after, .page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.55) 48%, transparent 72%);
+  transform: translateX(-100%);
+  animation: mcHeroShimmer 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mcHeroShimmer {
+  0%, 60% { transform: translateX(-110%); }
+  100% { transform: translateX(120%); }
+}
+
+.mc-dna-stage {
+  width: 170px;
+  height: 112px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.92), rgba(224,242,254,0.55));
+  border: 1px solid rgba(20, 33, 61, 0.1);
+  box-shadow: 0 10px 24px rgba(20, 33, 61, 0.08);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.mc-dna-stage canvas { width: 100%; height: 100%; display: block; }
+
+.mc-kpi, .kpi-card, .mc-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
+}
+.mc-kpi:hover, .kpi-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 14px 30px rgba(20, 33, 61, 0.09) !important;
+}
