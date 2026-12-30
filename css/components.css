@@ -531,3 +531,35 @@ button[aria-label*="theme" i] {
   transform: translateY(-4px) !important;
   box-shadow: 0 14px 30px rgba(20, 33, 61, 0.09) !important;
 }
+
+/* === FIX: KEEP SIDEBAR FIXED & TOPBAR STICKY === */
+.mc-sidebar,
+aside.sidebar,
+aside {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  z-index: 30 !important;
+}
+
+.mc-topbar,
+header.topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+}
+
+.mc-main,
+main {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.mc-hero-banner,
+.page-hero {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+}

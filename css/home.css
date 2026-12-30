@@ -397,3 +397,25 @@ body.mc-home-body {
   align-items: center;
   font-size: 14px;
 }
+
+/* === LIGHT-MODE ONLY LOGIN PAGE === */
+body.mc-login-body,
+body.login-page,
+.mc-login-shell,
+.login-shell,
+.login-wrapper {
+  background: radial-gradient(circle at 20% 30%, #FFF3E8 0%, #F8F6F2 48%, #E6F4FE 100%) !important;
+  color: #111318 !important;
+}
+
+.mc-login-topbar,
+.login-topbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid #E5DFD5 !important;
+  color: #14213D !important;
+}
+
+.mc-login-topbar a,
+.login-topbar a {
+  color: #14213D !important;
+}
