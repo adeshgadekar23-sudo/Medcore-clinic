@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, user-scalable=yes" />
+  <title>MedCore Clinic — Consultation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body data-page="consultation" data-title="Consultation">
+  <div class="mc-app">
+    <aside class="mc-sidebar" id="mc-sidebar"></aside>
+    <header class="mc-topbar" id="mc-topbar"></header>
+    <main class="mc-main">
+      <div class="mc-grid-2">
+        <section class="mc-glass no-print">
+          <h3 style="margin:0 0 14px;">Clinical Entry</h3>
+          <form id="c-form" style="display:flex;flex-direction:column;gap:12px;">
+            <div><label class="mc-label" for="c-appt-select">Select Appointment</label><select class="mc-input" id="c-appt-select" required></select></div>
+            <div><label class="mc-label" for="c-diagnosis">Diagnosis</label><input class="mc-input" id="c-diagnosis" placeholder="e.g. Viral Fever, Migraine" required /></div>
+            <div><label class="mc-label" for="c-notes">Clinical Notes</label><textarea class="mc-input" id="c-notes" placeholder="Vitals, observations, follow-up advice..."></textarea></div>
+            <div><label class="mc-label" for="c-rx">Prescription (Rx)</label><textarea class="mc-input" id="c-rx" style="min-height:120px;" placeholder="1) Tab Paracetamol 650mg — 1 tab SOS&#10;2) Warm fluids & rest" required></textarea></div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+              <button type="button" class="mc-btn" id="c-print">Print Prescription</button>
+              <button type="submit" class="mc-btn mc-btn-primary">Save Consultation</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="mc-glass mc-glass-accent" id="rx-print-sheet"></section>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/consultation.js"></script>
+</body>
+</html>

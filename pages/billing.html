@@ -2,105 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billing &amp; Invoices — MedCore Clinic &amp; Diagnostics</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <meta name="viewport" content="width=1280, user-scalable=yes" />
+  <title>MedCore Clinic — Billing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
   <link rel="stylesheet" href="../css/components.css" />
-  <link rel="stylesheet" href="../css/dashboard.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
-  <link rel="stylesheet" href="../css/enhance.css" />
-  <script src="../js/enhance.js"></script>
 </head>
-<body data-page="billing" data-base-path="..">
-  <div class="app-shell">
-    <aside id="app-sidebar"></aside>
-    <div class="main-wrapper">
-      <header id="app-topbar"></header>
-
-      <main class="page-content">
-        <div class="page-header">
-          <div>
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-              <a href="../index.html">Dashboard</a>
-              <i data-lucide="chevron-right"></i>
-              <span>Billing</span>
-            </nav>
-            <h1 class="page-title">Billing &amp; Invoices</h1>
-            <p class="page-subtitle">Generate invoices, track payment statuses, export CSV, and print or save PDF invoices.</p>
-          </div>
-          <div class="page-actions">
-            <button type="button" class="btn btn-secondary" id="export-billing-csv">
-              <i data-lucide="download"></i> Export CSV
-            </button>
-            <button type="button" class="btn btn-primary" id="new-invoice-btn">
-              <i data-lucide="file-plus"></i> Create Invoice
-            </button>
-          </div>
+<body data-page="billing" data-title="Billing">
+  <div class="mc-app">
+    <aside class="mc-sidebar" id="mc-sidebar"></aside>
+    <header class="mc-topbar" id="mc-topbar"></header>
+    <main class="mc-main">
+      <section class="mc-grid-3 no-print" style="margin-bottom:18px;">
+        <div class="mc-glass mc-glass-accent mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Total Billed</div><div class="mc-kpi-val" id="b-kpi-total">₹0</div></div>
+          <div class="mc-kpi-icon"><i data-lucide="receipt"></i></div>
         </div>
+        <div class="mc-glass mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Collected (Paid)</div><div class="mc-kpi-val" id="b-kpi-paid" style="color:var(--teal);">₹0</div></div>
+          <div class="mc-kpi-icon"><i data-lucide="badge-check"></i></div>
+        </div>
+        <div class="mc-glass mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Pending (Unpaid)</div><div class="mc-kpi-val" id="b-kpi-unpaid" style="color:var(--coral);">₹0</div></div>
+          <div class="mc-kpi-icon" style="color:var(--coral);background:var(--coral-dim);border-color:rgba(255,107,94,0.4);"><i data-lucide="clock"></i></div>
+        </div>
+      </section>
 
-        <!-- Billing Summary KPIs -->
-        <section class="kpi-grid" id="billing-kpi-grid" style="margin-bottom:20px;"></section>
+      <section class="mc-glass no-print">
+        <div class="mc-toolbar">
+          <div style="color:var(--text-muted);font-size:0.9rem;">All Clinic Invoices</div>
+          <button class="mc-btn mc-btn-primary" id="b-add-btn">+ Create Invoice</button>
+        </div>
+        <div class="mc-table-wrap">
+          <table class="mc-table">
+            <thead><tr><th>Invoice</th><th>Patient &amp; Doctor</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="b-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
 
-        <!-- Invoices Table -->
-        <section class="card">
-          <div class="card-header">
-            <div class="table-toolbar" style="width:100%;">
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
-                <input
-                  type="search"
-                  id="billing-search-input"
-                  class="form-control"
-                  placeholder="Search invoice ID or patient name..."
-                  style="max-width:280px;"
-                  aria-label="Search invoices"
-                />
-                <select id="billing-status-filter" class="form-select" style="max-width:170px;" aria-label="Filter by payment status">
-                  <option value="All">All Statuses</option>
-                  <option value="Paid">Paid</option>
-                  <option value="Partially Paid">Partially Paid</option>
-                  <option value="Unpaid">Unpaid</option>
-                </select>
-              </div>
-              <span class="badge badge-teal badge-no-dot" id="billing-count-badge">0 Invoices</span>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Invoice #</th>
-                  <th>Patient</th>
-                  <th>Date</th>
-                  <th>Consultation</th>
-                  <th>Lab Tests</th>
-                  <th>Extra</th>
-                  <th>Total</th>
-                  <th>Paid</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="billing-table-body"></tbody>
-            </table>
-          </div>
-          <div class="card-footer">
-            <span class="cell-sub" id="billing-footer-info">Showing 0 invoices</span>
-          </div>
-        </section>
-      </main>
-
-      <footer id="app-footer"></footer>
+  <div class="mc-modal-backdrop no-print" id="b-modal">
+    <div class="mc-modal-card">
+      <h3 style="margin:0 0 14px;">Create Invoice</h3>
+      <form id="b-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div><label class="mc-label" for="b-appt">Appointment</label><select class="mc-input" id="b-appt" required></select></div>
+        <div class="mc-form-grid">
+          <div><label class="mc-label" for="b-amount">Amount (₹)</label><input class="mc-input" id="b-amount" type="number" min="0" required /></div>
+          <div><label class="mc-label" for="b-paid">Payment Status</label><select class="mc-input" id="b-paid"><option value="false">Unpaid</option><option value="true">Paid</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="mc-btn" id="b-close">Cancel</button>
+          <button type="submit" class="mc-btn mc-btn-primary">Create Invoice</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
-  <script src="../js/storage.js"></script>
-  <script src="../js/app.js"></script>
+  <div class="mc-modal-backdrop" id="b-receipt-modal">
+    <div class="mc-modal-card">
+      <div id="b-receipt-body"></div>
+      <div class="no-print" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+        <button type="button" class="mc-btn" id="b-receipt-close">Close</button>
+        <button type="button" class="mc-btn mc-btn-primary" id="b-receipt-print">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/shell.js"></script>
   <script src="../js/billing.js"></script>
 </body>
 </html>

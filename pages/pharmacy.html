@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, user-scalable=yes" />
+  <title>MedCore Clinic — Pharmacy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body data-page="pharmacy" data-title="Pharmacy">
+  <div class="mc-app">
+    <aside class="mc-sidebar" id="mc-sidebar"></aside>
+    <header class="mc-topbar" id="mc-topbar"></header>
+    <main class="mc-main">
+      <section class="mc-grid-3" style="margin-bottom:18px;">
+        <div class="mc-glass mc-glass-accent mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Total Medicines</div><div class="mc-kpi-val" id="ph-kpi-total">0</div></div>
+          <div class="mc-kpi-icon"><i data-lucide="pill"></i></div>
+        </div>
+        <div class="mc-glass mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Low Stock (&lt;15)</div><div class="mc-kpi-val" id="ph-kpi-low" style="color:var(--coral);">0</div></div>
+          <div class="mc-kpi-icon" style="color:var(--coral);background:var(--coral-dim);border-color:rgba(255,107,94,0.4);"><i data-lucide="alert-triangle"></i></div>
+        </div>
+        <div class="mc-glass mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Expiring ≤ 30 Days</div><div class="mc-kpi-val" id="ph-kpi-exp" style="color:var(--coral);">0</div></div>
+          <div class="mc-kpi-icon" style="color:var(--coral);background:var(--coral-dim);border-color:rgba(255,107,94,0.4);"><i data-lucide="calendar-x"></i></div>
+        </div>
+      </section>
+
+      <section class="mc-glass">
+        <div class="mc-toolbar">
+          <div class="mc-toolbar-group">
+            <input class="mc-input" id="ph-search" placeholder="Search medicine..." style="width:260px;" />
+            <select class="mc-input" id="ph-filter" style="width:180px;">
+              <option value="">All Items</option>
+              <option value="low">Low Stock Alerts</option>
+              <option value="exp">Expiring Soon</option>
+            </select>
+          </div>
+          <button class="mc-btn mc-btn-primary" id="ph-add-btn">+ Add Medicine</button>
+        </div>
+        <div class="mc-table-wrap">
+          <table class="mc-table">
+            <thead><tr><th>Medicine</th><th>Stock</th><th>Expiry Date</th><th>Status</th><th>Adjust</th></tr></thead>
+            <tbody id="ph-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="mc-modal-backdrop" id="ph-modal">
+    <div class="mc-modal-card">
+      <h3 style="margin:0 0 14px;">Add Medicine</h3>
+      <form id="ph-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div><label class="mc-label" for="ph-name">Medicine Name</label><input class="mc-input" id="ph-name" required /></div>
+        <div class="mc-form-grid">
+          <div><label class="mc-label" for="ph-stock">Stock Units</label><input class="mc-input" id="ph-stock" type="number" min="0" value="50" required /></div>
+          <div><label class="mc-label" for="ph-expiry">Expiry Date</label><input class="mc-input" id="ph-expiry" type="date" required /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="mc-btn" id="ph-close">Cancel</button>
+          <button type="submit" class="mc-btn mc-btn-primary">Save Medicine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/pharmacy.js"></script>
+</body>
+</html>

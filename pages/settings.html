@@ -2,137 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Settings — MedCore Clinic &amp; Diagnostics</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <meta name="viewport" content="width=1280, user-scalable=yes" />
+  <title>MedCore Clinic — Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
   <link rel="stylesheet" href="../css/components.css" />
-  <link rel="stylesheet" href="../css/dashboard.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
-  <link rel="stylesheet" href="../css/enhance.css" />
-  <script src="../js/enhance.js"></script>
 </head>
-<body data-page="settings" data-base-path="..">
-  <div class="app-shell">
-    <aside id="app-sidebar"></aside>
-    <div class="main-wrapper">
-      <header id="app-topbar"></header>
+<body data-page="settings" data-title="Settings">
+  <div class="mc-app">
+    <aside class="mc-sidebar" id="mc-sidebar"></aside>
+    <header class="mc-topbar" id="mc-topbar"></header>
+    <main class="mc-main">
+      <div class="mc-grid-2">
+        <section class="mc-glass" id="s-admin-panel">
+          <h3 style="margin:0 0 14px;">Staff &amp; Role Management (Admin)</h3>
+          <table class="mc-table" style="margin-bottom:18px;">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+            <tbody id="s-staff-tbody"></tbody>
+          </table>
+          <form id="s-add-staff-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="mc-input" id="s-name" placeholder="Full Name" style="flex:1;min-width:140px;" required />
+            <input class="mc-input" id="s-email" type="email" placeholder="email@medcore.clinic" style="flex:1;min-width:160px;" required />
+            <select class="mc-input" id="s-role" style="width:120px;"><option value="reception">reception</option><option value="doctor">doctor</option><option value="admin">admin</option></select>
+            <button type="submit" class="mc-btn mc-btn-primary">Add</button>
+          </form>
+        </section>
 
-      <main class="page-content">
-        <div class="page-header">
-          <div>
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-              <a href="../index.html">Dashboard</a>
-              <i data-lucide="chevron-right"></i>
-              <span>Settings</span>
-            </nav>
-            <h1 class="page-title">Clinic Settings</h1>
-            <p class="page-subtitle">Manage clinic profile, administrator details, appearance &amp; clinic data preferences.</p>
-          </div>
-        </div>
-
-        <form id="settings-form" style="display:grid;gap:20px;max-width:920px;">
-          <!-- Clinic Information -->
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Clinic Information</h2>
-                <p class="card-subtitle">Shown on printable lab reports, prescriptions, and invoices</p>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="detail-grid">
-                <div>
-                  <label class="form-label" for="set-clinic-name">Clinic Name</label>
-                  <input id="set-clinic-name" class="form-control" required />
-                </div>
-                <div>
-                  <label class="form-label" for="set-phone">Contact Phone</label>
-                  <input id="set-phone" class="form-control" required />
-                </div>
-                <div>
-                  <label class="form-label" for="set-email">Contact Email</label>
-                  <input id="set-email" type="email" class="form-control" required />
-                </div>
-                <div>
-                  <label class="form-label" for="set-currency">Currency Symbol</label>
-                  <input id="set-currency" class="form-control" maxlength="3" />
-                </div>
-                <div style="grid-column:1 / -1;">
-                  <label class="form-label" for="set-address">Clinic Address</label>
-                  <input id="set-address" class="form-control" required />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Admin Profile -->
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Administrator Profile</h2>
-                <p class="card-subtitle">Displayed in the top navigation profile menu</p>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="detail-grid">
-                <div>
-                  <label class="form-label" for="set-admin-name">Full Name</label>
-                  <input id="set-admin-name" class="form-control" required />
-                </div>
-                <div>
-                  <label class="form-label" for="set-admin-role">Role / Title</label>
-                  <input id="set-admin-role" class="form-control" required />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Preferences -->
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Appearance &amp; Notifications</h2>
-                <p class="card-subtitle">Saved automatically to LocalStorage</p>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="detail-grid">
-                <div>
-                  <label class="form-label" for="set-theme">Default Theme</label>
-                  <select id="set-theme" class="form-select">
-                    <option value="light">Light Mode</option>
-                    <option value="dark">Dark Mode</option>
-                  </select>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;padding-top:24px;">
-                  <input id="set-notifs" type="checkbox" style="width:18px;height:18px;accent-color:var(--teal-600);" />
-                  <label for="set-notifs" style="font-size:0.88rem;font-weight:600;cursor:pointer;">Enable Notification Alerts</label>
-                </div>
-              </div>
-            </div>
-            <div class="card-footer" style="flex-wrap:wrap;">
-              <button type="button" class="btn btn-secondary" id="settings-reset-demo" style="color:var(--danger);">
-                <i data-lucide="rotate-ccw"></i> Reset All Demo Data
-              </button>
-              <button type="submit" class="btn btn-primary">
-                <i data-lucide="save"></i> Save Settings
-              </button>
-            </div>
-          </section>
-        </form>
-      </main>
-
-      <footer id="app-footer"></footer>
-    </div>
+        <section class="mc-glass mc-glass-accent">
+          <h3 style="margin:0 0 10px;">Display &amp; Demo Controls</h3>
+          <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.55;">
+            Use the top bar buttons anytime to switch between <strong>Deep Navy / Light Mode</strong> or toggle <strong>Reduce Motion</strong>. All data is currently saved locally in your browser while <code>database/schema.sql</code> holds the MySQL blueprint.
+          </p>
+          <button class="mc-btn mc-btn-coral" id="s-reset-demo" style="margin-top:12px;">Reset Demo Data</button>
+        </section>
+      </div>
+    </main>
   </div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
-  <script src="../js/storage.js"></script>
-  <script src="../js/app.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/shell.js"></script>
   <script src="../js/settings.js"></script>
 </body>
 </html>
