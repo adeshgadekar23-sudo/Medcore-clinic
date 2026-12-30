@@ -141,3 +141,68 @@
   };
   document.body.appendChild(gsapScript);
 })();
+
+/* === MEDCORE_PRO_HERO_V2: Live Clock, 3D Hero Banner & Pro Footer === */
+(function attachProDetailing() {
+  const BASE = window.location.pathname.includes("/pages/") ? "../" : "./";
+  const pageKey = (document.body && document.body.dataset && document.body.dataset.page) || "";
+  if (!pageKey) return;
+
+  const HERO_COPY = {
+    queue:        { tag: "LIVE TOKEN FLOW",      title: "Today's Clinical Queue",         desc: "Manage walk-ins, call the next patient, and track real-time consultation status with zero lag." },
+    patients:     { tag: "PATIENT REGISTRY",     title: "Patient Records & History",      desc: "Search, register, and inspect longitudinal visit histories with role-protected clinical notes." },
+    appointments: { tag: "SMART SCHEDULER",      title: "Appointments & Calendar",        desc: "Book, reschedule with automatic doctor-date token calculation, and switch seamlessly to Calendar View." },
+    doctors:      { tag: "SPECIALIST ROSTER",    title: "Medical Specialists & Fees",     desc: "Browse active specialists, consultation fees in ₹, daily schedules, and today's patient load." },
+    consultation: { tag: "CLINICAL WORKSPACE",   title: "Diagnosis & Printable Rx",       desc: "Record structured clinical notes and generate clean hospital-ready prescriptions in one click." },
+    pharmacy:     { tag: "INVENTORY MONITOR",    title: "Pharmacy & Expiry Alerts",       desc: "Track live medicine stock with instant coral alerts for low inventory (<15 units) and upcoming expiries." },
+    billing:      { tag: "REVENUE DESK",         title: "Invoices & Printable Receipts",  desc: "Create consultation invoices, toggle payment status, and print clean patient receipts." },
+    reports:      { tag: "EXECUTIVE ANALYTICS",  title: "Daily Volume & Revenue Charts",  desc: "Live visual breakdown of daily clinic throughput and collected versus pending ₹ revenue." },
+    settings:     { tag: "SYSTEM CONTROL",       title: "Staff Roles & Display Settings", desc: "Manage clinic staff permissions, toggle Light/Dark themes, and control 3D motion accessibility." }
+  };
+
+  function inject() {
+    // 1. Live IST Clock Pill in Topbar
+    const topRight = document.querySelector(".mc-topbar-right");
+    if (topRight && !document.getElementById("mc-live-clock")) {
+      const pill = document.createElement("div");
+      pill.className = "mc-live-pill";
+      pill.innerHTML = '<span class="mc-live-dot"></span><span id="mc-live-clock">LIVE • IST</span>';
+      topRight.insertBefore(pill, topRight.firstChild);
+      function tick() {
+        const t = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(new Date());
+        const el = document.getElementById("mc-live-clock");
+        if (el) el.textContent = "ONLINE • " + t;
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // 2. 3D Visual Hero Banner at top of <main>
+    const main = document.querySelector("main.mc-main");
+    if (main && !document.querySelector(".mc-hero-banner")) {
+      const meta = HERO_COPY[pageKey] || { tag: "MEDCORE OS", title: "MedCore Workspace", desc: "Clinical operations console." };
+      const hero = document.createElement("section");
+      hero.className = "mc-hero-banner";
+      hero.innerHTML =
+        '<div>' +
+          '<span class="mc-badge mc-badge-teal">' + meta.tag + '</span>' +
+          '<h2>' + meta.title + '</h2>' +
+          '<p>' + meta.desc + '</p>' +
+        '</div>' +
+        '<img class="mc-hero-3d-art" src="' + BASE + 'assets/images/3d/' + pageKey + '.svg" alt="' + meta.title + ' 3D illustration" />';
+      main.insertBefore(hero, main.firstChild);
+    }
+
+    // 3. Clean Clinical Footer
+    if (main && !document.querySelector(".mc-footer")) {
+      const footer = document.createElement("footer");
+      footer.className = "mc-footer";
+      footer.innerHTML =
+        '<span><strong>MEDCORE CLINIC OS</strong> • Created &amp; Designed by Adesh Gadekar</span>' +
+        '<span>MySQL 8 Blueprint • High-Contrast Dual Theme • Reduce-Motion Ready</span>';
+      main.appendChild(footer);
+    }
+  }
+
+  setTimeout(inject, 40);
+})();

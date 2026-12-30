@@ -1,42 +1,23 @@
-/* MedCore Clinic — Phase 6: 3D Depth, Animated Borders & Page Backgrounds */
 .mc-page-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.65;
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-size: cover; background-position: center; opacity: 0.55;
 }
+html[data-theme="light"] .mc-page-bg { opacity: 0.16; }
 
-html[data-theme="light"] .mc-page-bg {
-  opacity: 0.22;
+#mc-bg-ambient {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none; opacity: 0.75;
 }
+html[data-theme="light"] #mc-bg-ambient { opacity: 0.32; }
 
 .mc-glass-accent::after {
-  content: "";
-  position: absolute;
-  top: -120%;
-  left: -40%;
-  width: 60%;
-  height: 300%;
-  background: linear-gradient(105deg, transparent, rgba(25, 195, 177, 0.08), transparent);
-  transform: rotate(18deg);
-  animation: mcSheen 7s ease-in-out infinite;
-  pointer-events: none;
+  content: ""; position: absolute; top: -120%; left: -40%; width: 55%; height: 300%;
+  background: linear-gradient(105deg, transparent, rgba(56, 189, 248, 0.09), transparent);
+  transform: rotate(18deg); animation: mcSheen 7.5s ease-in-out infinite; pointer-events: none;
 }
-
 @keyframes mcSheen {
-  0%, 100% { transform: translateX(-120%) rotate(18deg); }
-  50%      { transform: translateX(280%) rotate(18deg); }
+  0%, 100% { transform: translateX(-130%) rotate(18deg); }
+  50%      { transform: translateX(300%) rotate(18deg); }
 }
-
-.mc-kpi-card,
-.mc-glass-accent {
-  will-change: transform;
-  transform-style: preserve-3d;
-}
-
-body.reduce-motion .mc-glass-accent::after {
-  display: none !important;
-}
+.mc-kpi-card, .mc-glass-accent { will-change: transform; transform-style: preserve-3d; }
+body.reduce-motion .mc-glass-accent::after, body.reduce-motion .mc-hero-3d-art { animation: none !important; }
