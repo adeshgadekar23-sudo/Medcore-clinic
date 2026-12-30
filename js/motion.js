@@ -140,3 +140,38 @@
     }
   });
 })();
+
+// Auto-inject section-specific animated background photo on every dashboard & login page
+(function () {
+  document.addEventListener('DOMContentLoaded', () => {
+    const path = window.location.pathname.toLowerCase();
+    if (path.endsWith('/') || path.endsWith('/index.html')) return;
+
+    const map = {
+      'queue': 'atrium.png',
+      'login': 'atrium.png',
+      'patients': 'lounge.png',
+      'appointments': 'lounge.png',
+      'doctors': 'consult.png',
+      'consultation': 'consult.png',
+      'pharmacy': 'pharmacy.png',
+      'billing': 'admin.png',
+      'reports': 'admin.png',
+      'settings': 'admin.png'
+    };
+
+    let file = 'atrium.png';
+    for (const key in map) {
+      if (path.includes(key)) { file = map[key]; break; }
+    }
+
+    const prefix = path.includes('/pages/') ? '../assets/images/bg/' : 'assets/images/bg/';
+    if (!document.getElementById('mc-page-bg-wrap')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'mc-page-bg-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.innerHTML = '<img id="mc-page-bg-img" src="' + prefix + file + '" alt="" /><div id="mc-page-bg-veil"></div>';
+      document.body.prepend(wrap);
+    }
+  });
+})();
