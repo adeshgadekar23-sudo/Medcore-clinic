@@ -114,3 +114,8 @@ html[data-theme="light"] .mc-hero-banner {
   .mc-main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
   body { background: #FFFFFF !important; color: #0F172A !important; }
 }
+
+/* MEDCORE_COMPACT_DASH: Keep dashboard pages readable with minimal scrolling */
+.mc-hero-banner { padding: 14px 22px; margin-bottom: 16px; grid-template-columns: 1fr 168px; }
+.mc-hero-banner h2 { font-size: 1.22rem; margin: 4px 0 4px; }
+.mc-hero-3d-art { width: 160px; height: 102px; }

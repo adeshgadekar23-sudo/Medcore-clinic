@@ -4,45 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, user-scalable=yes" />
   <title>MedCore Clinic — Staff Sign In</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/scene3d.css" />
+  <style>
+    body { background: #040712; overflow-x: hidden; }
+    .login-topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 64px; padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(4, 7, 18, 0.72); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(248, 250, 252, 0.08); z-index: 20;
+    }
+    .login-shell {
+      min-height: 100vh; padding: 84px 48px 32px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 36px;
+      background:
+        radial-gradient(circle at 28% 52%, rgba(25, 195, 177, 0.14), transparent 46%),
+        radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.10), transparent 40%),
+        #040712;
+    }
+    .login-3d-stage { position: relative; height: 540px; width: 100%; }
+    .login-3d-stage canvas { width: 100%; height: 100%; display: block; }
+    .login-stage-caption {
+      position: absolute; left: 16px; bottom: 10px;
+      font-size: 0.8rem; color: #94A3B8; letter-spacing: 0.04em;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="medcore-3d-canvas" aria-hidden="true"></canvas>
-  <main class="mc-login-page">
-    <section class="mc-login-hero">
-      <svg class="mc-ecg-line" viewBox="0 0 280 44" aria-hidden="true">
-        <path class="mc-ecg-path" d="M0,24 L60,24 L76,24 L86,8 L98,38 L110,4 L122,30 L132,24 L280,24" />
-      </svg>
-      <span class="mc-badge mc-badge-teal" style="margin-bottom:14px;">3D Clinic OS • MySQL Blueprint</span>
-      <h1 style="font-size:2.75rem;line-height:1.12;margin:0 0 14px;">MEDCORE <span style="color:var(--teal);">CLINIC</span></h1>
-      <p style="font-size:1.02rem;color:var(--text-muted);max-width:520px;line-height:1.6;margin:0 0 26px;">
-        Cinematic clinic operations dashboard for today's queue, patients, appointments, doctors, consultations, pharmacy alerts, billing, and live reports.
-      </p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-        <button type="button" class="mc-btn" id="login-motion-btn">Reduce Motion: Off</button>
-        <span style="font-size:0.82rem;color:var(--text-muted);">Frontend demo sign-in • Created by Adesh Gadekar</span>
-      </div>
+  <header class="login-topbar">
+    <a href="index.html" class="mc-btn" style="text-decoration:none;">← Back to Home</a>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="font-size:0.82rem;color:var(--text-muted);">MedCore Clinic OS</span>
+      <button type="button" class="mc-btn" id="login-motion-btn">Reduce Motion: Off</button>
+    </div>
+  </header>
+
+  <main class="login-shell">
+    <section class="login-3d-stage">
+      <canvas id="heart-3d-canvas" aria-label="3D particle network forming a human heart"></canvas>
+      <div class="login-stage-caption">Procedural 3D Cardiac Particle Network • Three.js 0.160.0</div>
     </section>
 
-    <section class="mc-glass mc-glass-accent mc-login-card" style="padding:32px;max-width:440px;width:100%;margin-left:auto;">
+    <section class="mc-glass mc-glass-accent login-card-anim" style="padding:32px;max-width:440px;width:100%;margin-left:auto;">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
-        <div class="mc-brand-cube" style="width:42px;height:42px;">M+</div>
-        <div><h2 style="margin:0;font-size:1.25rem;">Staff Sign In</h2><div style="font-size:0.82rem;color:var(--text-muted);">Each role opens its own permitted menu</div></div>
+        <div class="mc-brand-cube" style="width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#06D6A0,#38BDF8);color:#040712;display:grid;place-items:center;font-weight:800;">M+</div>
+        <div>
+          <h1 style="margin:0;font-size:1.3rem;">Staff Sign In</h1>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Role-based dashboard access</div>
+        </div>
       </div>
 
       <div id="login-error" class="mc-badge-coral" style="display:none;padding:10px 12px;border-radius:8px;margin-bottom:14px;font-size:0.84rem;"></div>
 
       <form id="login-form" style="display:flex;flex-direction:column;gap:14px;">
         <div><label class="mc-label" for="login-email">Staff Email</label><input class="mc-input" id="login-email" type="email" value="admin@medcore.clinic" required /></div>
-        <div><label class="mc-label" for="login-password">Password (Demo)</label><input class="mc-input" id="login-password" type="password" value="medcore123" required /></div>
-        <button class="mc-btn mc-btn-primary" type="submit" style="padding:12px 16px;font-size:0.95rem;">Sign In to Workspace</button>
+        <div><label class="mc-label" for="login-password">Password</label><input class="mc-input" id="login-password" type="password" value="medcore123" required /></div>
+        <button class="mc-btn mc-btn-primary" type="submit" style="padding:12px 16px;font-size:0.95rem;">Sign In to Dashboard</button>
       </form>
 
       <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
-        <div style="font-size:0.76rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">1-Click Role Demo</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">1-Click Role Demo</div>
         <div class="mc-role-quick">
           <button type="button" class="mc-btn" data-role="admin">Admin</button>
           <button type="button" class="mc-btn" data-role="doctor">Doctor</button>
@@ -56,7 +77,7 @@
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/shell.js"></script>
-  <script type="module" src="js/scene3d.js"></script>
+  <script type="module" src="js/heart3d.js"></script>
   <script>
     (function () {
       window.MedCoreShell.applySavedPreferences();
@@ -73,8 +94,7 @@
       });
 
       if (!document.body.classList.contains("reduce-motion") && window.gsap) {
-        window.gsap.from(".mc-login-hero > *", { y: 18, opacity: 0, duration: 0.45, stagger: 0.08, ease: "power2.out" });
-        window.gsap.from(".mc-login-card", { x: 24, opacity: 0, duration: 0.5, ease: "power2.out" });
+        window.gsap.from(".login-card-anim", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" });
       }
 
       const errBox = document.getElementById("login-error");
