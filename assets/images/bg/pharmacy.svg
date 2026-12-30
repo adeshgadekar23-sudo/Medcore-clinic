@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1150 180) rotate(135) scale(520)">
+      <stop stop-color="#19C3B1" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#07131F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 760) rotate(45) scale(460)">
+      <stop stop-color="#19C3B1" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#07131F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#g1)"/>
+  <rect width="1440" height="900" fill="url(#g2)"/>
+  <g stroke="#19C3B1" stroke-opacity="0.09" stroke-width="1.2">
+    <path d="M0 180 H1440 M0 360 H1440 M0 540 H1440 M0 720 H1440"/>
+    <path d="M240 0 V900 M480 0 V900 M720 0 V900 M960 0 V900 M1200 0 V900"/>
+  </g>
+  <path d="M0 640 L340 640 L380 640 L410 565 L445 710 L485 520 L520 675 L555 640 L1440 640" stroke="#19C3B1" stroke-opacity="0.18" stroke-width="2.2"/>
+  <circle cx="1160" cy="210" r="130" stroke="#19C3B1" stroke-opacity="0.14" stroke-dasharray="6 10"/>
+  <circle cx="1160" cy="210" r="82" stroke="#EAF6F6" stroke-opacity="0.08"/>
+</svg>

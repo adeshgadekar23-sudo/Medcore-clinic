@@ -111,3 +111,33 @@
 
   window.MedCoreShell = { initShell, applySavedPreferences, showToast };
 })();
+
+/* === MEDCORE_PHASE6_MOTION: Auto-load Page Background, GSAP 3.12.5 & Motion === */
+(function attachPhase6Visuals() {
+  const BASE = window.location.pathname.includes("/pages/") ? "../" : "./";
+  const pageKey = (document.body && document.body.dataset && document.body.dataset.page) || "";
+  if (!pageKey) return;
+
+  if (!document.querySelector('link[href*="scene3d.css"]')) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = BASE + "css/scene3d.css";
+    document.head.appendChild(link);
+  }
+
+  if (!document.querySelector(".mc-page-bg")) {
+    const bg = document.createElement("div");
+    bg.className = "mc-page-bg";
+    bg.style.backgroundImage = 'url("' + BASE + "assets/images/bg/" + pageKey + '.svg")';
+    document.body.insertBefore(bg, document.body.firstChild);
+  }
+
+  const gsapScript = document.createElement("script");
+  gsapScript.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
+  gsapScript.onload = function () {
+    const m = document.createElement("script");
+    m.src = BASE + "js/motion.js";
+    document.body.appendChild(m);
+  };
+  document.body.appendChild(gsapScript);
+})();

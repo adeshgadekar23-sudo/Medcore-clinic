@@ -1,0 +1,42 @@
+/* MedCore Clinic — Phase 6: 3D Depth, Animated Borders & Page Backgrounds */
+.mc-page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.65;
+}
+
+html[data-theme="light"] .mc-page-bg {
+  opacity: 0.22;
+}
+
+.mc-glass-accent::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -40%;
+  width: 60%;
+  height: 300%;
+  background: linear-gradient(105deg, transparent, rgba(25, 195, 177, 0.08), transparent);
+  transform: rotate(18deg);
+  animation: mcSheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mcSheen {
+  0%, 100% { transform: translateX(-120%) rotate(18deg); }
+  50%      { transform: translateX(280%) rotate(18deg); }
+}
+
+.mc-kpi-card,
+.mc-glass-accent {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+body.reduce-motion .mc-glass-accent::after {
+  display: none !important;
+}
