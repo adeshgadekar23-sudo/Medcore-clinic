@@ -1,186 +1,123 @@
-/**
- * MedCore — Zero-Scroll Patients Page (Same Design, Side Drawer & Pagination)
- */
 (function () {
   "use strict";
 
-  const { KEYS, getAll, set, findById, generateId, getDateISO, formatDate, formatCurrency } = window.StorageService;
-  const { escapeHtml, refreshIcons, syncSidebarBadges, toast, openModal, closeModal } = window.UI;
-
-  const PAGE_SIZE = 10;
-  const state = { search: "", gender: "All", blood: "All", page: 1 };
-
-  function getFiltered() {
-    const q = state.search.trim().toLowerCase();
-    return getAll(KEYS.patients).filter((p) => {
-      const okQ = !q || p.fullName.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || String(p.phone || "").includes(q);
-      const okG = state.gender === "All" || p.gender === state.gender;
-      const okB = state.blood === "All" || p.bloodGroup === state.blood;
-      return okQ && okG && okB;
-    });
-  }
-
-  function renderStats() {
-    const strip = document.getElementById("patients-stats-strip");
-    if (!strip) return;
-    const all = getAll(KEYS.patients);
-    strip.innerHTML = `
-      <div class="stat-pill"><span class="stat-dot bill"></span>Total Patients <strong>${all.length}</strong></div>
-      <div class="stat-pill">Male <strong>${all.filter((p) => p.gender === "Male").length}</strong></div>
-      <div class="stat-pill">Female <strong>${all.filter((p) => p.gender === "Female").length}</strong></div>
-      <div class="stat-strip-right">Registered today: <strong style="color:var(--text-primary);">${all.filter((p) => p.registeredDate === getDateISO(0)).length}</strong></div>
-    `;
-  }
-
-  function renderTable() {
-    const tbody = document.getElementById("pat-tbody");
-    const info = document.getElementById("pat-page-info");
-    const pag = document.getElementById("pat-pagination");
-    if (!tbody) return;
-
-    const list = getFiltered();
-    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-    if (state.page > totalPages) state.page = totalPages;
-    const start = (state.page - 1) * PAGE_SIZE;
-    const slice = list.slice(start, start + PAGE_SIZE);
-
-    tbody.innerHTML = slice.length
-      ? slice.map((p) => `
-          <tr data-pat-id="${escapeHtml(p.id)}">
-            <td class="tabular-nums" style="font-weight:600;">${escapeHtml(p.id)}</td>
-            <td style="font-weight:600;color:var(--text-primary);">${escapeHtml(p.fullName)}</td>
-            <td>${p.age || "—"} / ${escapeHtml(p.gender)}</td>
-            <td><span class="badge st-billing">${escapeHtml(p.bloodGroup || "—")}</span></td>
-            <td class="tabular-nums">${escapeHtml(p.phone)}</td>
-            <td>${escapeHtml(p.address || "—")}</td>
-            <td class="tabular-nums">${escapeHtml(formatDate(p.registeredDate))}</td>
-          </tr>`).join("")
-      : `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted);">No matching patients found.</td></tr>`;
-
-    info.textContent = list.length ? `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, list.length)} of ${list.length}` : "Showing 0 of 0";
-
-    pag.innerHTML = totalPages > 1
-      ? `<button type="button" class="page-btn" data-p="${state.page - 1}" ${state.page === 1 ? "disabled" : ""}>Prev</button>` +
-        Array.from({ length: totalPages }, (_, i) => `<button type="button" class="page-btn ${i + 1 === state.page ? "active" : ""}" data-p="${i + 1}">${i + 1}</button>`).join("") +
-        `<button type="button" class="page-btn" data-p="${state.page + 1}" ${state.page === totalPages ? "disabled" : ""}>Next</button>`
-      : "";
-
-    tbody.querySelectorAll("[data-pat-id]").forEach((tr) => {
-      tr.addEventListener("click", () => openDrawer(tr.dataset.patId));
-    });
-    pag.querySelectorAll("[data-p]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const next = Number(btn.dataset.p);
-        if (next >= 1 && next <= totalPages) { state.page = next; renderTable(); }
-      });
-    });
-  }
-
-  function openDrawer(patId) {
-    const p = findById(KEYS.patients, patId);
-    if (!p) return;
-    const appts = getAll(KEYS.appointments).filter((a) => a.patientId === patId);
-    const invs = getAll(KEYS.invoices).filter((i) => i.patientId === patId);
-
-    const drawer = document.getElementById("patient-drawer");
-    const backdrop = document.getElementById("drawer-backdrop");
-    drawer.innerHTML = `
-      <div class="drawer-head">
-        <div>
-          <span class="token-pill">${escapeHtml(p.id)}</span>
-          <h3 style="font-size:15px;font-weight:700;margin-top:4px;">${escapeHtml(p.fullName)}</h3>
-          <div style="font-size:11.5px;color:var(--text-muted);">${p.age || "—"} yrs · ${escapeHtml(p.gender)} · ${escapeHtml(p.phone)}</div>
-        </div>
-        <button type="button" class="btn-icon" id="close-drawer-btn"><i data-lucide="x"></i></button>
-      </div>
-      <div class="drawer-body">
-        <div class="drawer-section">
-          <h4>Demographics</h4>
-          <div class="kv-grid">
-            <div><div class="kv-label">Blood Group</div><div class="kv-val">${escapeHtml(p.bloodGroup || "—")}</div></div>
-            <div><div class="kv-label">Registered</div><div class="kv-val">${escapeHtml(formatDate(p.registeredDate))}</div></div>
-            <div style="grid-column:1/-1;"><div class="kv-label">Address</div><div class="kv-val">${escapeHtml(p.address || "—")}</div></div>
-            <div style="grid-column:1/-1;"><div class="kv-label">Medical History</div><div class="kv-val" style="font-weight:500;">${escapeHtml(p.history || "None recorded")}</div></div>
-          </div>
-        </div>
-        <div class="drawer-section">
-          <h4>Visits (${appts.length})</h4>
-          ${appts.length ? appts.map((a) => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border);"><span>${escapeHtml(formatDate(a.date))} · ${escapeHtml(a.reason || a.type)}</span><span class="badge st-${escapeHtml(a.queueStage || "waiting")}">${escapeHtml(a.status)}</span></div>`).join("") : `<div style="font-size:12px;color:var(--text-muted);">No visits yet.</div>`}
-        </div>
-        <div class="drawer-section">
-          <h4>Billing (${invs.length})</h4>
-          ${invs.length ? invs.map((i) => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;"><span>${escapeHtml(i.id)} · ${escapeHtml(formatCurrency(i.total))}</span><span class="badge st-${i.status === "Paid" ? "paid" : "unpaid"}">${escapeHtml(i.status)}</span></div>`).join("") : `<div style="font-size:12px;color:var(--text-muted);">No invoices yet.</div>`}
-        </div>
-      </div>
-    `;
-    drawer.classList.remove("hidden");
-    backdrop.classList.remove("hidden");
-    refreshIcons(drawer);
-    drawer.querySelector("#close-drawer-btn").addEventListener("click", closeDrawer);
-  }
-
-  function closeDrawer() {
-    document.getElementById("patient-drawer")?.classList.add("hidden");
-    document.getElementById("drawer-backdrop")?.classList.add("hidden");
-  }
-
-  function openAddModal() {
-    const overlay = openModal({
-      title: "Add New Patient",
-      bodyHtml: `
-        <div id="p-err" class="form-error hidden"></div>
-        <div class="form-grid">
-          <div><label class="form-label">Full Name *</label><input id="p-name" class="form-control" /></div>
-          <div><label class="form-label">Phone (10 digits) *</label><input id="p-phone" class="form-control" maxlength="10" /></div>
-          <div><label class="form-label">Age *</label><input id="p-age" type="number" min="0" max="120" class="form-control" /></div>
-          <div><label class="form-label">Gender *</label><select id="p-gender" class="form-select"><option>Male</option><option>Female</option><option>Other</option></select></div>
-          <div><label class="form-label">Blood Group</label><select id="p-blood" class="form-select"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
-          <div><label class="form-label">Address</label><input id="p-addr" class="form-control" placeholder="Area, City" /></div>
-        </div>
-        <div style="margin-top:10px;"><label class="form-label">Medical History</label><input id="p-hist" class="form-control" placeholder="Allergies / conditions" /></div>
-      `,
-      footerHtml: `<button type="button" class="btn btn-secondary" id="p-cancel">Cancel</button><button type="button" class="btn btn-primary" id="p-save">Save Patient</button>`
-    });
-    overlay.querySelector("#p-cancel").addEventListener("click", closeModal);
-    overlay.querySelector("#p-save").addEventListener("click", () => {
-      const name = overlay.querySelector("#p-name").value.trim();
-      const phone = overlay.querySelector("#p-phone").value.trim();
-      const age = Number(overlay.querySelector("#p-age").value);
-      const err = overlay.querySelector("#p-err");
-      if (!name || !/^\d{10}$/.test(phone) || Number.isNaN(age) || age < 0 || age > 120) {
-        err.textContent = "Enter a valid name, 10-digit phone number, and age (0–120).";
-        err.classList.remove("hidden");
-        return;
-      }
-      const list = getAll(KEYS.patients);
-      list.unshift({
-        id: generateId(KEYS.patients, "PAT", 1001),
-        fullName: name,
-        phone,
-        age,
-        gender: overlay.querySelector("#p-gender").value,
-        bloodGroup: overlay.querySelector("#p-blood").value,
-        address: overlay.querySelector("#p-addr").value.trim() || "Pune",
-        history: overlay.querySelector("#p-hist").value.trim() || "None recorded",
-        registeredDate: getDateISO(0)
-      });
-      set(KEYS.patients, list);
-      closeModal();
-      syncSidebarBadges();
-      renderStats();
-      renderTable();
-      toast(`Added ${name} to Patients.`);
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    renderStats();
-    renderTable();
-    document.getElementById("pat-search")?.addEventListener("input", (e) => { state.search = e.target.value; state.page = 1; renderTable(); });
-    document.getElementById("pat-gender")?.addEventListener("change", (e) => { state.gender = e.target.value; state.page = 1; renderTable(); });
-    document.getElementById("pat-blood")?.addEventListener("change", (e) => { state.blood = e.target.value; state.page = 1; renderTable(); });
-    document.getElementById("add-pat-btn")?.addEventListener("click", openAddModal);
-    document.getElementById("drawer-backdrop")?.addEventListener("click", closeDrawer);
-    window.addEventListener("medcore:queuechange", () => { renderStats(); renderTable(); });
+  const staff = window.MedCoreShell.initShell({
+    pageKey: "patients",
+    title: "Patients",
+    subtitle: "Add, search, edit & view visit history",
+    allowedRoles: ["admin", "doctor", "reception"]
   });
+  if (!staff) return;
+
+  const S = window.MedCoreStore;
+  const tbody = document.getElementById("p-tbody");
+  const searchEl = document.getElementById("p-search");
+  const modal = document.getElementById("p-modal");
+  const histModal = document.getElementById("p-history-modal");
+
+  function render() {
+    const q = (searchEl.value || "").toLowerCase();
+    const rows = S.getAll("patients").filter(function (p) {
+      return (p.name || "").toLowerCase().includes(q) || (p.phone || "").toLowerCase().includes(q);
+    });
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">No patients found.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map(function (p) {
+      return (
+        "<tr>" +
+          '<td><span class="mc-badge mc-badge-teal">PAT-' + String(p.id).padStart(4, "0") + "</span></td>" +
+          "<td><strong>" + p.name + "</strong></td>" +
+          "<td>" + (p.phone || "—") + "</td>" +
+          "<td>" + (p.dob || "—") + "</td>" +
+          "<td>" + (p.gender || "—") + "</td>" +
+          '<td style="display:flex;gap:6px;">' +
+            '<button class="mc-btn" data-hist="' + p.id + '">History</button>' +
+            '<button class="mc-btn" data-edit="' + p.id + '">Edit</button>' +
+            (staff.role === "admin" ? '<button class="mc-btn mc-btn-coral" data-del="' + p.id + '">Delete</button>' : "") +
+          "</td>" +
+        "</tr>"
+      );
+    }).join("");
+  }
+
+  function openForm(patient) {
+    document.getElementById("p-modal-title").textContent = patient ? "Edit Patient" : "Add Patient";
+    document.getElementById("p-id").value = patient ? patient.id : "";
+    document.getElementById("p-name").value = patient ? patient.name : "";
+    document.getElementById("p-phone").value = patient ? (patient.phone || "") : "";
+    document.getElementById("p-dob").value = patient ? (patient.dob || "") : "";
+    document.getElementById("p-gender").value = patient ? (patient.gender || "Male") : "Male";
+    modal.classList.add("open");
+  }
+
+  function openHistory(patientId) {
+    const p = S.getById("patients", patientId);
+    document.getElementById("p-hist-title").textContent = "Visit History — " + (p ? p.name : "");
+    const doctors = S.getAll("doctors");
+    const visits = S.getAll("visits");
+    const canSeeVisits = staff.role === "admin" || staff.role === "doctor";
+    const appts = S.getAll("appointments")
+      .filter(function (a) { return String(a.patient_id) === String(patientId); })
+      .sort(function (a, b) { return b.visit_date.localeCompare(a.visit_date); });
+
+    const body = document.getElementById("p-hist-body");
+    if (!appts.length) {
+      body.innerHTML = '<div style="color:var(--text-muted);">No past appointments recorded.</div>';
+    } else {
+      body.innerHTML = appts.map(function (a) {
+        const d = doctors.find(function (x) { return String(x.id) === String(a.doctor_id); });
+        const v = visits.find(function (x) { return String(x.appointment_id) === String(a.id); });
+        return (
+          '<div class="mc-glass" style="padding:14px;margin-bottom:10px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + a.visit_date + " • Token #" + a.token + '</strong><span class="mc-status mc-status-' + a.status + '">' + a.status + "</span></div>" +
+            '<div style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">' + (d ? d.name : "Doctor") + " • " + (a.visit_time || "") + "</div>" +
+            (canSeeVisits && v ? '<div style="margin-top:8px;font-size:0.85rem;"><strong>Diagnosis:</strong> ' + (v.diagnosis || "—") + "<br><strong>Rx:</strong> " + (v.prescription || "—").replace(/\n/g, "<br>") + "</div>" : "") +
+          "</div>"
+        );
+      }).join("");
+    }
+    histModal.classList.add("open");
+  }
+
+  document.getElementById("p-add-btn").addEventListener("click", function () { openForm(null); });
+  document.getElementById("p-close").addEventListener("click", function () { modal.classList.remove("open"); });
+  document.getElementById("p-hist-close").addEventListener("click", function () { histModal.classList.remove("open"); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+  histModal.addEventListener("click", function (e) { if (e.target === histModal) histModal.classList.remove("open"); });
+
+  document.getElementById("p-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const id = document.getElementById("p-id").value;
+    const payload = {
+      name: document.getElementById("p-name").value.trim(),
+      phone: document.getElementById("p-phone").value.trim(),
+      dob: document.getElementById("p-dob").value || "",
+      gender: document.getElementById("p-gender").value
+    };
+    if (id) S.update("patients", id, payload);
+    else S.insert("patients", Object.assign(payload, { created_at: S.todayIST(0) }));
+    modal.classList.remove("open");
+    window.MedCoreShell.showToast(id ? "Patient updated" : "Patient added");
+    render();
+  });
+
+  tbody.addEventListener("click", function (e) {
+    const editBtn = e.target.closest("button[data-edit]");
+    const delBtn = e.target.closest("button[data-del]");
+    const histBtn = e.target.closest("button[data-hist]");
+    if (editBtn) openForm(S.getById("patients", editBtn.dataset.edit));
+    else if (histBtn) openHistory(histBtn.dataset.hist);
+    else if (delBtn && confirm("Delete this patient?")) {
+      S.remove("patients", delBtn.dataset.del);
+      window.MedCoreShell.showToast("Patient removed");
+      render();
+    }
+  });
+
+  searchEl.addEventListener("input", render);
+  render();
 })();

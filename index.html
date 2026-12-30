@@ -14,26 +14,71 @@
     <aside class="mc-sidebar" id="mc-sidebar"></aside>
     <header class="mc-topbar" id="mc-topbar"></header>
     <main class="mc-main">
-      <section class="mc-glass mc-glass-accent">
-        <span class="mc-badge mc-badge-teal" id="mc-role-pill">Role</span>
-        <h2 style="margin:10px 0 6px;" id="mc-welcome-heading">Welcome to MedCore Clinic</h2>
-        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
-          Phase 3 verified: Login, fixed top bar, and role-based sidebar are live. Next phase builds Today's Queue, Patients, Appointments, and Doctors.
-        </p>
+      <section class="mc-grid-4" style="margin-bottom:18px;">
+        <div class="mc-glass mc-glass-accent mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Total Today</div><div class="mc-kpi-val" id="kpi-total">0</div></div>
+          <div class="mc-kpi-icon"><i data-lucide="list-ordered"></i></div>
+        </div>
+        <div class="mc-glass mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Waiting</div><div class="mc-kpi-val" id="kpi-waiting" style="color:var(--amber);">0</div></div>
+          <div class="mc-kpi-icon"><i data-lucide="clock"></i></div>
+        </div>
+        <div class="mc-glass mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">In Consultation</div><div class="mc-kpi-val" id="kpi-consulting" style="color:var(--teal);">0</div></div>
+          <div class="mc-kpi-icon"><i data-lucide="stethoscope"></i></div>
+        </div>
+        <div class="mc-glass mc-kpi-card">
+          <div><div style="font-size:0.78rem;color:var(--text-muted);">Done</div><div class="mc-kpi-val" id="kpi-done" style="color:#34D399;">0</div></div>
+          <div class="mc-kpi-icon"><i data-lucide="check-circle-2"></i></div>
+        </div>
+      </section>
+
+      <section class="mc-glass">
+        <div class="mc-toolbar">
+          <div class="mc-toolbar-group">
+            <select class="mc-input" id="q-doctor-filter" style="width:210px;"></select>
+            <select class="mc-input" id="q-status-filter" style="width:170px;">
+              <option value="">All Statuses</option>
+              <option value="waiting">Waiting</option>
+              <option value="consulting">Consulting</option>
+              <option value="done">Done</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="mc-toolbar-group">
+            <button class="mc-btn" id="q-add-walkin">+ Walk-in Token</button>
+            <button class="mc-btn mc-btn-primary" id="q-call-next">Call Next Patient</button>
+          </div>
+        </div>
+        <div class="mc-table-wrap">
+          <table class="mc-table">
+            <thead><tr><th>Token</th><th>Patient</th><th>Doctor</th><th>Slot</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="q-tbody"></tbody>
+          </table>
+        </div>
       </section>
     </main>
+  </div>
+
+  <div class="mc-modal-backdrop" id="q-walkin-modal">
+    <div class="mc-modal-card">
+      <h3 style="margin:0 0 14px;">Issue Walk-in Token</h3>
+      <form id="w-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div><label class="mc-label" for="w-patient">Patient</label><select class="mc-input" id="w-patient" required></select></div>
+        <div><label class="mc-label" for="w-doctor">Doctor</label><select class="mc-input" id="w-doctor" required></select></div>
+        <div><label class="mc-label" for="w-time">Slot</label><input class="mc-input" id="w-time" value="Walk-in" /></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="mc-btn" id="w-close">Cancel</button>
+          <button type="submit" class="mc-btn mc-btn-primary">Generate Token</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/shell.js"></script>
-  <script>
-    const staff = window.MedCoreShell.initShell({ pageKey: "queue", title: "Today's Queue", subtitle: "Live token queue & patient flow" });
-    if (staff) {
-      document.getElementById("mc-role-pill").textContent = "Signed in as " + staff.role.toUpperCase();
-      document.getElementById("mc-welcome-heading").textContent = "Welcome back, " + staff.full_name;
-    }
-  </script>
+  <script src="js/queue.js"></script>
 </body>
 </html>
