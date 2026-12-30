@@ -33,9 +33,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   // 1. Sculpted 3D Anatomical Heart Point Cloud (parametric volumetric heart + upper aortic arch)
   const heartPts = [];
   const heartColors = [];
-  const cTeal = new THREE.Color(0x19c3b1);
+  const cTeal = new THREE.Color(0x38bdf8);
   const cSky = new THREE.Color(0x38bdf8);
-  const cCoral = new THREE.Color(0xff6b5e);
+  const cCoral = new THREE.Color(0x9f1239);
 
   const totalSamples = 1400;
   for (let i = 0; i < totalSamples; i++) {
@@ -129,7 +129,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     }
     const g = new THREE.BufferGeometry().setFromPoints(pts);
     const m = new THREE.LineBasicMaterial({
-      color: w % 3 === 0 ? 0x19c3b1 : 0x38bdf8,
+      color: w % 3 === 0 ? 0x38bdf8 : 0x38bdf8,
       transparent: true,
       opacity: 0.22
     });

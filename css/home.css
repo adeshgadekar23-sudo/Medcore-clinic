@@ -333,3 +333,56 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   animation: none !important;
   transition: none !important;
 }
+
+/* === STUDIO HUMAN PALETTE FOR HOME & LOGIN === */
+:root {
+  --home-navy: #14213D;
+  --home-black: #0D1017;
+  --home-sky: #38BDF8;
+  --home-green: #86EFAC;
+  --home-peach: #FDBA74;
+  --home-maroon: #7F1D3A;
+}
+
+.home-topbar,
+.mc-home-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid #E5DFD5 !important;
+  color: #111318 !important;
+}
+
+.home-topbar a,
+.mc-home-nav a {
+  color: #14213D !important;
+}
+
+.home-topbar a:hover,
+.mc-home-nav a:hover {
+  color: #7F1D3A !important;
+}
+
+.home-btn-primary,
+.mc-home-cta-primary {
+  background: #14213D !important;
+  color: #FFFFFF !important;
+  border: 1px solid #14213D !important;
+}
+
+.home-btn-primary:hover,
+.mc-home-cta-primary:hover {
+  background: #7F1D3A !important;
+  border-color: #7F1D3A !important;
+}
+
+.home-btn-secondary,
+.mc-home-cta-secondary {
+  background: rgba(255, 241, 230, 0.14) !important;
+  color: #FFF5EC !important;
+  border: 1px solid rgba(253, 186, 116, 0.55) !important;
+}
+
+.heart-section,
+.flux-section,
+.login-page {
+  background: radial-gradient(circle at 25% 35%, #191322 0%, #0D1017 62%, #080A0F 100%) !important;
+}

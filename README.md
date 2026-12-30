@@ -15,7 +15,7 @@ Live Demo: [medcore-clinic-psi.vercel.app](https://medcore-clinic-psi.vercel.app
 - **Static Demo Mode**: Browser `localStorage` (`js/store.js`) powers instant live preview on Vercel with dummy patient data.
 
 ## Image & Visual Sources (Copyright-Free)
-- `assets/images/home-hero.png` — Original AI-generated architectural clinic artwork created specifically for MedCore Clinic.
+- `assets/images/home-hero.png` — Custom architectural clinic artwork created specifically for MedCore Clinic.
 - `assets/images/3d/*.svg` & `assets/images/bg/*.svg` — Original custom SVG illustrations created for this project.
 - 3D Human Heart Particle Network (`js/heart3d.js`) — Procedural WebGL geometry via Three.js `0.160.0` (MIT Licence).
 
@@ -48,7 +48,7 @@ A modern full-stack clinic management web application featuring a cinematic land
 - **Static Demo Mode**: Browser `localStorage` (`js/store.js`) powers instant live preview on Vercel with dummy patient data.
 
 ## Image & Visual Sources (Copyright-Free)
-- `assets/images/home-hero.png` — Original AI-generated architectural clinic artwork created specifically for MedCore Clinic.
+- `assets/images/home-hero.png` — Custom architectural clinic artwork created specifically for MedCore Clinic.
 - `assets/images/3d/*.svg` & `assets/images/bg/*.svg` — Original custom SVG illustrations created for this project.
 - 3D Human Heart Particle Network (`js/heart3d.js`) — Procedural WebGL geometry via Three.js `0.160.0` (MIT License).
 
