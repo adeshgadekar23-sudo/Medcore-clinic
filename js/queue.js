@@ -59,7 +59,7 @@
       const actions = [];
       if (r.status === "waiting") actions.push('<button class="mc-btn mc-btn-primary" data-act="consulting" data-id="' + r.id + '">Start</button>');
       if (r.status === "consulting") actions.push('<button class="mc-btn mc-btn-primary" data-act="done" data-id="' + r.id + '">Mark Done</button>');
-      if (canConsult && (r.status === "consulting" || r.status === "done")) actions.push('<a class="mc-btn" href="pages/consultation.html?appointment_id=' + r.id + '">Consult</a>');
+      if (canConsult && (r.status === "consulting" || r.status === "done")) actions.push('<a class="mc-btn" href="consultation.html?appointment_id=' + r.id + '">Consult</a>');
       if (r.status === "waiting") actions.push('<button class="mc-btn mc-btn-coral" data-act="cancelled" data-id="' + r.id + '">Cancel</button>');
 
       return (

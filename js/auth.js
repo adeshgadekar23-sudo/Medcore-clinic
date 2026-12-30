@@ -7,7 +7,7 @@
 
   const ROLE_MENUS = {
     admin: [
-      { group: "Operations", key: "queue",        label: "Today's Queue", icon: "activity",       href: "index.html" },
+      { group: "Operations", key: "queue",        label: "Today's Queue", icon: "activity",       href: "pages/queue.html" },
       { group: "Operations", key: "patients",     label: "Patients",      icon: "users",          href: "pages/patients.html" },
       { group: "Operations", key: "appointments", label: "Appointments",  icon: "calendar",       href: "pages/appointments.html" },
       { group: "Operations", key: "doctors",      label: "Doctors",       icon: "stethoscope",    href: "pages/doctors.html" },
@@ -18,7 +18,7 @@
       { group: "System",     key: "settings",     label: "Settings",      icon: "settings",       href: "pages/settings.html" }
     ],
     doctor: [
-      { group: "Operations", key: "queue",        label: "Today's Queue", icon: "activity",       href: "index.html" },
+      { group: "Operations", key: "queue",        label: "Today's Queue", icon: "activity",       href: "pages/queue.html" },
       { group: "Operations", key: "patients",     label: "Patients",      icon: "users",          href: "pages/patients.html" },
       { group: "Operations", key: "appointments", label: "Appointments",  icon: "calendar",       href: "pages/appointments.html" },
       { group: "Operations", key: "doctors",      label: "Doctors",       icon: "stethoscope",    href: "pages/doctors.html" },
@@ -27,7 +27,7 @@
       { group: "System",     key: "settings",     label: "Settings",      icon: "settings",       href: "pages/settings.html" }
     ],
     reception: [
-      { group: "Operations", key: "queue",        label: "Today's Queue", icon: "activity",       href: "index.html" },
+      { group: "Operations", key: "queue",        label: "Today's Queue", icon: "activity",       href: "pages/queue.html" },
       { group: "Operations", key: "patients",     label: "Patients",      icon: "users",          href: "pages/patients.html" },
       { group: "Operations", key: "appointments", label: "Appointments",  icon: "calendar",       href: "pages/appointments.html" },
       { group: "Operations", key: "doctors",      label: "Doctors",       icon: "stethoscope",    href: "pages/doctors.html" },
@@ -70,7 +70,7 @@
     }
     if (Array.isArray(allowedRoles) && allowedRoles.length && !allowedRoles.includes(staff.role)) {
       alert("Access restricted for role: " + staff.role);
-      window.location.href = BASE + "index.html";
+      window.location.href = BASE + "pages/queue.html";
       return null;
     }
     return staff;

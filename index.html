@@ -3,82 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, user-scalable=yes" />
-  <title>MedCore Clinic — Today's Queue</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
+  <title>MedCore Clinic — Clinical Operations & Patient Care</title>
+  <link rel="stylesheet" href="css/home.css" />
 </head>
-<body data-page="queue" data-title="Today's Queue">
-  <div class="mc-app">
-    <aside class="mc-sidebar" id="mc-sidebar"></aside>
-    <header class="mc-topbar" id="mc-topbar"></header>
-    <main class="mc-main">
-      <section class="mc-grid-4" style="margin-bottom:18px;">
-        <div class="mc-glass mc-glass-accent mc-kpi-card">
-          <div><div style="font-size:0.78rem;color:var(--text-muted);">Total Today</div><div class="mc-kpi-val" id="kpi-total">0</div></div>
-          <div class="mc-kpi-icon"><i data-lucide="list-ordered"></i></div>
-        </div>
-        <div class="mc-glass mc-kpi-card">
-          <div><div style="font-size:0.78rem;color:var(--text-muted);">Waiting</div><div class="mc-kpi-val" id="kpi-waiting" style="color:var(--amber);">0</div></div>
-          <div class="mc-kpi-icon"><i data-lucide="clock"></i></div>
-        </div>
-        <div class="mc-glass mc-kpi-card">
-          <div><div style="font-size:0.78rem;color:var(--text-muted);">In Consultation</div><div class="mc-kpi-val" id="kpi-consulting" style="color:var(--teal);">0</div></div>
-          <div class="mc-kpi-icon"><i data-lucide="stethoscope"></i></div>
-        </div>
-        <div class="mc-glass mc-kpi-card">
-          <div><div style="font-size:0.78rem;color:var(--text-muted);">Done</div><div class="mc-kpi-val" id="kpi-done" style="color:#34D399;">0</div></div>
-          <div class="mc-kpi-icon"><i data-lucide="check-circle-2"></i></div>
-        </div>
-      </section>
+<body>
+  <!-- Blender-inspired Clean Top Bar -->
+  <header class="home-header">
+    <a class="home-brand" href="index.html">
+      <span class="home-brand-mark">M+</span>
+      <span>MedCore Clinic</span>
+    </a>
+    <nav class="home-nav" aria-label="Primary navigation">
+      <a href="#overview">Overview</a>
+      <a href="#heart-engine">3D Heart</a>
+      <a href="#modules">Modules</a>
+      <a href="pages/queue.html">Dashboard</a>
+      <a class="home-nav-cta" href="login.html">Staff Sign In</a>
+    </nav>
+  </header>
 
-      <section class="mc-glass">
-        <div class="mc-toolbar">
-          <div class="mc-toolbar-group">
-            <select class="mc-input" id="q-doctor-filter" style="width:210px;"></select>
-            <select class="mc-input" id="q-status-filter" style="width:170px;">
-              <option value="">All Statuses</option>
-              <option value="waiting">Waiting</option>
-              <option value="consulting">Consulting</option>
-              <option value="done">Done</option>
-              <option value="cancelled">Cancelled</option>
-            </select>
-          </div>
-          <div class="mc-toolbar-group">
-            <button class="mc-btn" id="q-add-walkin">+ Walk-in Token</button>
-            <button class="mc-btn mc-btn-primary" id="q-call-next">Call Next Patient</button>
-          </div>
-        </div>
-        <div class="mc-table-wrap">
-          <table class="mc-table">
-            <thead><tr><th>Token</th><th>Patient</th><th>Doctor</th><th>Slot</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="q-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div class="mc-modal-backdrop" id="q-walkin-modal">
-    <div class="mc-modal-card">
-      <h3 style="margin:0 0 14px;">Issue Walk-in Token</h3>
-      <form id="w-form" style="display:flex;flex-direction:column;gap:12px;">
-        <div><label class="mc-label" for="w-patient">Patient</label><select class="mc-input" id="w-patient" required></select></div>
-        <div><label class="mc-label" for="w-doctor">Doctor</label><select class="mc-input" id="w-doctor" required></select></div>
-        <div><label class="mc-label" for="w-time">Slot</label><input class="mc-input" id="w-time" value="Walk-in" /></div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
-          <button type="button" class="mc-btn" id="w-close">Cancel</button>
-          <button type="submit" class="mc-btn mc-btn-primary">Generate Token</button>
-        </div>
-      </form>
+  <!-- Section 1: Blender-inspired Cinematic Hero -->
+  <section class="home-hero" id="overview">
+    <img class="home-hero-img" src="assets/images/home-hero.png" alt="MedCore Clinic sunlit architectural atrium" onerror="this.style.display='none'" />
+    <div class="home-hero-scrim" aria-hidden="true"></div>
+    <div class="home-hero-content">
+      <h1>MedCore Clinic OS</h1>
+      <p>Fast, structured clinical workflows for today's queue, patients, doctors, consultations, pharmacy inventory, and billing.</p>
+      <div class="home-hero-actions">
+        <a class="btn-hero-primary" href="login.html">Staff Sign In</a>
+        <a class="btn-hero-secondary" href="pages/queue.html">Open Dashboard</a>
+      </div>
     </div>
-  </div>
+    <div class="home-hero-credit">Original AI artwork for MedCore Clinic • Designed by Adesh Gadekar</div>
+  </section>
 
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/shell.js"></script>
-  <script src="js/queue.js"></script>
+  <!-- Section 2: FLUX-inspired 3D Particle & Line Network Human Heart -->
+  <section class="heart-stage" id="heart-engine">
+    <div class="heart-canvas-wrap">
+      <canvas id="heart-3d-canvas" aria-label="3D particle network forming a beating human heart"></canvas>
+    </div>
+    <div class="heart-copy">
+      <span class="heart-eyebrow">Precision Clinical Telemetry</span>
+      <h2>Built for real-time clinic operations.</h2>
+      <p>
+        Every token, patient record, prescription, medicine alert, and invoice stays synchronized in a clean, readable sidebar workspace designed for zero wasted clicks.
+      </p>
+      <div class="heart-controls">
+        <a class="btn-pill-glow" href="login.html">Enter Workspace</a>
+        <button type="button" class="btn-pill-ghost" id="home-motion-btn">Reduce Motion: Off</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Compact Modules Overview -->
+  <section class="home-modules" id="modules">
+    <div class="home-modules-grid">
+      <article class="home-mod-card">
+        <h3>Queue &amp; Appointments</h3>
+        <p>Live token calling, walk-in issuance, doctor filters, rescheduling, and calendar overview.</p>
+      </article>
+      <article class="home-mod-card">
+        <h3>Patients &amp; Doctors</h3>
+        <p>Searchable patient registry, visit histories, specialist schedules, and ₹ fee management.</p>
+      </article>
+      <article class="home-mod-card">
+        <h3>Consultation &amp; Pharmacy</h3>
+        <p>Structured diagnosis notes, printable Rx sheets, low-stock and expiry alerts.</p>
+      </article>
+      <article class="home-mod-card">
+        <h3>Billing &amp; MySQL Ready</h3>
+        <p>Paid/unpaid invoice tracking, printable receipts, Chart.js reports, and Express + MySQL architecture.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    <span><strong>MedCore Clinic</strong> • Created &amp; Designed by Adesh Gadekar</span>
+    <span>Three.js 0.160.0 • GSAP 3.12.5 • Node.js + Express + MySQL Ready</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="js/heart3d.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById("home-motion-btn");
+      if (localStorage.getItem("mc_reduce_motion") === "1") document.body.classList.add("reduce-motion");
+      function sync() {
+        btn.textContent = document.body.classList.contains("reduce-motion") ? "Reduce Motion: On" : "Reduce Motion: Off";
+      }
+      sync();
+      btn.addEventListener("click", function () {
+        const next = !document.body.classList.contains("reduce-motion");
+        document.body.classList.toggle("reduce-motion", next);
+        localStorage.setItem("mc_reduce_motion", next ? "1" : "0");
+        sync();
+      });
+
+      if (!document.body.classList.contains("reduce-motion") && window.gsap) {
+        window.gsap.from(".home-hero-content > *", { y: 22, opacity: 0, duration: 0.65, stagger: 0.1, ease: "power3.out" });
+      }
+    })();
+  </script>
 </body>
 </html>
