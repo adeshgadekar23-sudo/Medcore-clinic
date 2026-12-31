@@ -611,3 +611,34 @@ main {
 #mc-page-bg-veil {
   background: linear-gradient(135deg, rgba(248, 246, 242, 0.56) 0%, rgba(255, 245, 236, 0.46) 50%, rgba(232, 246, 255, 0.52) 100%) !important;
 }
+
+/* === REVEAL SECTION PHOTO BEHIND DASHBOARD CONTENT === */
+body,
+.mc-app,
+.mc-shell,
+.mc-layout,
+.mc-main,
+main,
+.mc-content,
+.mc-workspace {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#mc-page-bg-wrap {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -2 !important;
+}
+
+#mc-light-ambient {
+  z-index: -1 !important;
+}
+
+#mc-page-bg-img {
+  opacity: 0.52 !important;
+}
+
+#mc-page-bg-veil {
+  background: linear-gradient(135deg, rgba(248, 246, 242, 0.52) 0%, rgba(255, 245, 236, 0.42) 50%, rgba(232, 246, 255, 0.48) 100%) !important;
+}
