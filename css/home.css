@@ -488,3 +488,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
     margin: 0 auto !important;
   }
 }
+
+/* === CRISP LIGHT-MODE LOGIN TOPBAR === */
+header, .login-header, .mc-login-nav {
+  background: rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #E5DFD5 !important;
+  color: #14213D !important;
+}
