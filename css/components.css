@@ -603,3 +603,11 @@ main {
   background: rgba(255, 255, 255, 0.88) !important;
   backdrop-filter: blur(10px) !important;
 }
+
+/* === BOOST SECTION BACKGROUND PHOTO VISIBILITY === */
+#mc-page-bg-img {
+  opacity: 0.48 !important;
+}
+#mc-page-bg-veil {
+  background: linear-gradient(135deg, rgba(248, 246, 242, 0.56) 0%, rgba(255, 245, 236, 0.46) 50%, rgba(232, 246, 255, 0.52) 100%) !important;
+}
