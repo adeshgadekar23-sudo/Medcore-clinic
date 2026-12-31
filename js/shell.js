@@ -301,3 +301,32 @@
     setTimeout(removeFooterCredits, 80);
   }
 })();
+
+// Keep topbar page title clear of the fixed sidebar on desktop
+(function () {
+  function alignTopbar() {
+    const topbar = document.querySelector('.mc-topbar, header.topbar');
+    const sidebar = document.querySelector('.mc-sidebar, aside.sidebar, aside');
+    if (!topbar || !sidebar) return;
+
+    if (window.innerWidth <= 960) {
+      topbar.style.paddingLeft = '';
+      return;
+    }
+
+    const sRect = sidebar.getBoundingClientRect();
+    const tRect = topbar.getBoundingClientRect();
+    if (tRect.left < sRect.right - 2) {
+      topbar.style.paddingLeft = Math.round(sRect.right - tRect.left + 24) + 'px';
+    } else {
+      topbar.style.paddingLeft = '24px';
+    }
+  }
+
+  window.addEventListener('resize', alignTopbar);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(alignTopbar, 80));
+  } else {
+    setTimeout(alignTopbar, 80);
+  }
+})();
