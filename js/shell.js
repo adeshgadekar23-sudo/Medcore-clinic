@@ -198,8 +198,8 @@
       const footer = document.createElement("footer");
       footer.className = "mc-footer";
       footer.innerHTML =
-        '<span><strong>MEDCORE CLINIC OS</strong> • Created &amp; Designed by Adesh Gadekar</span>' +
-        '<span>MySQL 8 Blueprint • High-Contrast Dual Theme • Reduce-Motion Ready</span>';
+        '<span> </span>' +
+        '<span></span>';
       main.appendChild(footer);
     }
   }
@@ -277,5 +277,27 @@
     document.addEventListener('DOMContentLoaded', () => setTimeout(setupMobileDrawer, 60));
   } else {
     setTimeout(setupMobileDrawer, 60);
+  }
+})();
+
+(function () {
+  function removeFooterCredits() {
+    document.querySelectorAll('footer, div, p, span').forEach(el => {
+      if (el.children.length <= 2) {
+        const txt = (el.textContent || '').trim();
+        if (
+          txt.includes('Designed by Adesh Gadekar') ||
+          txt.includes('MySQL 8 Blueprint') ||
+          txt.includes('Reduce-Motion Ready')
+        ) {
+          el.remove();
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(removeFooterCredits, 80));
+  } else {
+    setTimeout(removeFooterCredits, 80);
   }
 })();
