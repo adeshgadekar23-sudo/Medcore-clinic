@@ -419,3 +419,72 @@ body.login-page,
 .login-topbar a {
   color: #14213D !important;
 }
+
+/* === RESPONSIVE FIT: TABLET & MOBILE (HOME + LOGIN) === */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+.mc-hero-inner h1 { font-size: clamp(30px, 5vw, 52px); }
+.mc-heart-copy h2, .mc-section-head h2 { font-size: clamp(26px, 3.8vw, 36px); }
+
+@media (max-width: 1024px) {
+  .mc-home-nav { padding: 12px 24px; }
+  .mc-hero-stage { padding: 56px 24px; min-height: 68vh; }
+  .mc-heart-showcase { padding: 56px 24px; }
+  .mc-heart-grid { grid-template-columns: 1fr; gap: 32px; }
+  .mc-heart-stage { height: 340px; }
+  .mc-modules-section { padding: 56px 24px; }
+  .mc-modules-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .mc-home-nav {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mc-home-links {
+    order: 3;
+    width: 100%;
+    gap: 16px;
+    overflow-x: auto;
+    padding-top: 6px;
+    border-top: 1px solid #EFECE6;
+    white-space: nowrap;
+  }
+  .mc-home-links a { font-size: 13px; }
+  .mc-btn-solid { padding: 8px 14px; font-size: 13px; }
+
+  .mc-hero-stage { padding: 36px 16px; min-height: auto; }
+  .mc-hero-scrim {
+    background: linear-gradient(180deg, rgba(248, 246, 242, 0.90) 0%, rgba(248, 246, 242, 0.78) 65%, rgba(255, 243, 232, 0.65) 100%);
+  }
+  .mc-hero-inner p { font-size: 15px; }
+  .mc-hero-cta { flex-direction: column; }
+  .mc-btn-hero-primary, .mc-btn-hero-secondary { width: 100%; text-align: center; }
+  .mc-hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mc-metric-chip { padding: 10px 8px; text-align: center; }
+  .mc-metric-chip strong { font-size: 15px; }
+  .mc-metric-chip span { font-size: 11px; }
+
+  .mc-heart-showcase { padding: 40px 16px; }
+  .mc-heart-stage { height: 270px; border-radius: 18px; }
+  .mc-btn-maroon { width: 100%; justify-content: center; }
+
+  .mc-modules-section { padding: 40px 16px; }
+  .mc-modules-grid { grid-template-columns: 1fr; gap: 14px; }
+  .mc-mod-card { padding: 20px; }
+
+  .mc-home-footer { padding: 20px 16px; }
+  .mc-footer-inner { flex-direction: column; gap: 6px; text-align: center; }
+
+  /* Login page mobile fit */
+  .mc-login-shell, .login-shell, .login-grid, .login-wrapper {
+    grid-template-columns: 1fr !important;
+    padding: 16px !important;
+  }
+  .mc-login-card, .login-card {
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+  }
+}

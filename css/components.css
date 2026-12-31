@@ -678,3 +678,148 @@ table,
 .mc-table {
   background: rgba(255, 255, 255, 0.65) !important;
 }
+
+/* === RESPONSIVE FIT: ALL DEVICES (DASHBOARD PAGES) === */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+#mc-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #14213D !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-size: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#mc-nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 19, 24, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 25;
+}
+
+body.mc-nav-open #mc-nav-backdrop { display: block; }
+
+@media (max-width: 960px) {
+  #mc-mobile-menu-btn { display: inline-flex !important; }
+
+  .mc-sidebar,
+  aside.sidebar,
+  aside {
+    transform: translateX(-105%) !important;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    width: 260px !important;
+    max-width: 82vw !important;
+    z-index: 40 !important;
+  }
+
+  body.mc-nav-open .mc-sidebar,
+  body.mc-nav-open aside.sidebar,
+  body.mc-nav-open aside {
+    transform: translateX(0) !important;
+  }
+
+  .mc-main,
+  main,
+  .mc-content,
+  .mc-workspace {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .mc-topbar,
+  header.topbar {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Stack 2-column page grids (Consultation, Reports, Settings, etc.) */
+  .mc-grid-2,
+  .mc-split,
+  .consult-grid,
+  .reports-grid,
+  .settings-grid,
+  .grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .mc-main,
+  main,
+  .mc-content {
+    padding: 12px !important;
+  }
+
+  .mc-hero-banner,
+  .page-hero {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+
+  .mc-hero-banner h2,
+  .mc-hero-banner h1 { font-size: 20px !important; }
+
+  .mc-dna-stage {
+    width: 100% !important;
+    height: 92px !important;
+  }
+
+  /* KPI cards: neat 2-column grid on mobile */
+  .mc-kpi-grid,
+  .kpi-grid,
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .mc-kpi, .kpi-card { padding: 14px !important; }
+
+  /* Filter & toolbar rows wrap cleanly */
+  .mc-toolbar,
+  .mc-filters,
+  .toolbar,
+  .filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .mc-toolbar select,
+  .mc-toolbar input,
+  .mc-toolbar button,
+  .mc-filters select,
+  .mc-filters input,
+  .mc-filters button {
+    width: 100% !important;
+    min-height: 42px !important;
+  }
+
+  /* Tables scroll smoothly inside cards without breaking mobile screen width */
+  table,
+  .mc-table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    white-space: nowrap !important;
+  }
+
+  /* Keep topbar clean on small phones */
+  .mc-topbar .mc-quick-jump,
+  .mc-topbar [title*="Quick" i] {
+    display: none !important;
+  }
+}

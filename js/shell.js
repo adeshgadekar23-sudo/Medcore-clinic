@@ -245,3 +245,37 @@
     injectSectionBg();
   }
 })();
+
+// Mobile slide-out navigation drawer toggle
+(function () {
+  function setupMobileDrawer() {
+    const topbar = document.querySelector('.mc-topbar, header.topbar');
+    const sidebar = document.querySelector('.mc-sidebar, aside.sidebar, aside');
+    if (!topbar || !sidebar || document.getElementById('mc-mobile-menu-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'mc-mobile-menu-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Toggle navigation menu');
+    btn.innerHTML = '&#9776;';
+    topbar.prepend(btn);
+
+    let backdrop = document.getElementById('mc-nav-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'mc-nav-backdrop';
+      document.body.appendChild(backdrop);
+    }
+
+    const close = () => document.body.classList.remove('mc-nav-open');
+    btn.addEventListener('click', () => document.body.classList.toggle('mc-nav-open'));
+    backdrop.addEventListener('click', close);
+    sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(setupMobileDrawer, 60));
+  } else {
+    setTimeout(setupMobileDrawer, 60);
+  }
+})();
