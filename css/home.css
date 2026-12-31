@@ -496,3 +496,72 @@ header, .login-header, .mc-login-nav {
   border-bottom: 1px solid #E5DFD5 !important;
   color: #14213D !important;
 }
+
+/* === MOBILE DARK MODE PROTECTION: KEEP ALL TEXT, INPUTS & BUTTONS CRISP === */
+:root, html, body {
+  color-scheme: only light !important;
+  forced-color-adjust: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root, html, body {
+    color-scheme: only light !important;
+    color: #111318 !important;
+  }
+
+  h1, h2, h3, h4, p, span, label, td, th, li, strong {
+    color: inherit;
+  }
+
+  .mc-card, .mc-kpi, .kpi-card, .panel, .card, .mc-mod-card, .mc-login-card, .login-card {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    color: #111318 !important;
+  }
+
+  input, select, textarea {
+    background-color: #FFFFFF !important;
+    color: #111318 !important;
+    -webkit-text-fill-color: #111318 !important;
+    border-color: #CBD5E1 !important;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+    opacity: 1 !important;
+  }
+
+  .mc-btn-primary, .btn-primary, .mc-btn-solid, .mc-btn-hero-primary {
+    background-color: #14213D !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+
+  .mc-btn-maroon, .mc-btn-danger, .btn-danger {
+    background-color: #7F1D3A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+
+  .mc-btn-secondary, .mc-btn-ghost, .btn-secondary, .mc-btn-hero-secondary {
+    background-color: #FFFFFF !important;
+    color: #14213D !important;
+    -webkit-text-fill-color: #14213D !important;
+    border-color: #CBD5E1 !important;
+  }
+
+  .mc-sidebar, aside.sidebar, aside {
+    background: linear-gradient(180deg, #14213D 0%, #0E172B 100%) !important;
+    color: #FFFFFF !important;
+  }
+
+  .mc-sidebar a, .mc-nav-item {
+    color: #E2E8F0 !important;
+    -webkit-text-fill-color: #E2E8F0 !important;
+  }
+
+  .mc-sidebar a.active, .mc-nav-item.active {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+}
