@@ -642,3 +642,39 @@ main,
 #mc-page-bg-veil {
   background: linear-gradient(135deg, rgba(248, 246, 242, 0.52) 0%, rgba(255, 245, 236, 0.42) 50%, rgba(232, 246, 255, 0.48) 100%) !important;
 }
+
+/* === VIVID BACKGROUND VISIBILITY + CRISP FROSTED CARDS === */
+#mc-page-bg-img {
+  opacity: 0.92 !important;
+  filter: saturate(1.12) contrast(1.04) !important;
+}
+
+#mc-page-bg-veil {
+  background: linear-gradient(135deg, rgba(248, 246, 242, 0.22) 0%, rgba(255, 245, 236, 0.14) 50%, rgba(232, 246, 255, 0.20) 100%) !important;
+}
+
+.mc-topbar,
+header.topbar {
+  background: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.mc-hero-banner,
+.page-hero {
+  background: linear-gradient(125deg, rgba(255, 245, 236, 0.80) 0%, rgba(255, 232, 214, 0.74) 52%, rgba(232, 246, 255, 0.78) 100%) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.mc-card,
+.mc-kpi,
+.kpi-card,
+.panel,
+.card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+table,
+.mc-table {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
